@@ -64,6 +64,21 @@ test('copies a shared checklist into each skill that links it', () => {
   assert.match(result.stdout, /2 shared-reference copies written/);
 });
 
+test('copies a persona from agents/ and reports a drifted copy', () => {
+  const root = makeSandbox();
+  writeFile(root, 'agents/auditor.md', '# Auditor\n');
+  writeFile(root, 'skills/a11y/SKILL.md', 'Persona: `references/shared/auditor.md`.\n');
+
+  assert.equal(run(root).status, 0);
+  assert.equal(readFile(root, 'skills/a11y/references/shared/auditor.md'), '# Auditor\n');
+
+  writeFile(root, 'agents/auditor.md', '# Auditor v2\n');
+  const result = run(root, '--check');
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, /stale\s+skills\/a11y\/references\/shared\/auditor\.md/);
+  assert.equal(readFile(root, 'skills/a11y/references/shared/auditor.md'), '# Auditor\n');
+});
+
 test('copies a checklist that a skill reference file links as ../references/shared/', () => {
   const root = makeSandbox();
   writeFile(root, 'references/security-checklist.md', '# Security\n');

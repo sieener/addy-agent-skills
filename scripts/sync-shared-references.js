@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Copies each shared checklist in the repo-root `references/` into every skill
- * that links it as `references/shared/<file>.md` (from SKILL.md) or
+ * Copies each shared file (a checklist in the repo-root `references/`, or a
+ * persona in `agents/`) into every skill that links it as `references/shared/<file>.md` (from SKILL.md) or
  * `../references/shared/<file>.md` (from the skill's own references/). A
  * per-skill `npx skills add` copies only `skills/<name>/`, so the copy is
  * what ships; symlinks are out because Git for Windows checks them out as text.
@@ -18,7 +18,8 @@ const { stripFencedCodeBlocks } = require('./lib/skill-lint');
 
 const ROOT = path.resolve(__dirname, '..');
 const SKILLS_DIR = path.join(ROOT, 'skills');
-const SHARED_DIR = path.join(ROOT, 'references');
+// First match wins.
+const SOURCE_DIRS = ['references', 'agents'].map((name) => path.join(ROOT, name));
 
 const SKILL_LINK_RE = /(?<![A-Za-z0-9._/-])references\/shared\/([A-Za-z0-9._-]+\.md)/g;
 const REFERENCE_FILE_LINK_RE = /(?<![A-Za-z0-9._/-])\.\.\/references\/shared\/([A-Za-z0-9._-]+\.md)/g;
@@ -57,8 +58,8 @@ function expectedCopies() {
     }
 
     for (const shared of new Set(names)) {
-      const source = path.join(SHARED_DIR, shared);
-      if (!fs.existsSync(source)) continue;
+      const source = SOURCE_DIRS.map((dir) => path.join(dir, shared)).find((file) => fs.existsSync(file));
+      if (!source) continue;
       copies.set(path.join(sharedDir(skillDir), shared), fs.readFileSync(source));
     }
   }
