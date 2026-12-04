@@ -4,6 +4,35 @@
 
 Skills encode the workflows, quality gates, and best practices that senior engineers use when building software. These ones are packaged so AI agents follow them consistently across every phase of development.
 
+## This fork
+
+`sieener/agent-skills` is a fork of [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills). It renames upstream's test-first skill to `tdd-workflow`, so it can sit beside other plugins' skills.
+
+```bash
+npx skills add sieener/agent-skills                        # install the skills
+npx skills add sieener/agent-skills --list                 # browse first
+npx skills add sieener/agent-skills --skill tdd-workflow   # one skill
+npx skills add sieener/agent-skills@vX.Y.Z                 # pin a release tag
+```
+
+Or as a Claude Code plugin:
+
+```
+/plugin marketplace add sieener/agent-skills
+/plugin install agent-skills@sieener-agent-skills
+```
+
+| Feature | `npx skills` | Claude Code plugin |
+|---|---|---|
+| Skills | Yes | Yes |
+| Slash commands | No, only skill folders are installed | Yes |
+| Agent personas | No (`accessibility-engineering` carries a reference copy of its auditor) | Yes |
+| Hooks | No | No, unwired as upstream ships them |
+
+Codex and Antigravity plugins differ from the Claude Code column: see [docs/codex-setup.md](docs/codex-setup.md) and [docs/antigravity-setup.md](docs/antigravity-setup.md).
+
+---
+
 <a href="https://trendshift.io/repositories/25200" target="_blank"><img src="https://trendshift.io/api/badge/repositories/25200" alt="addyosmani%2Fagent-skills | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
 
 ![Addy's Agent Skills](https://addyosmani.com/assets/images/addys-agent-skills.jpg)
@@ -49,16 +78,16 @@ Skills also activate automatically based on what you're doing — designing an A
 **Fastest path — any agent, one command.** The open [skills CLI](https://github.com/vercel-labs/skills) installs into 70+ agents (Claude Code, Cursor, Codex, Copilot, Cline, and more):
 
 ```bash
-npx skills add addyosmani/agent-skills            # install all 26 skills
-npx skills add addyosmani/agent-skills --list     # browse before installing
+npx skills add sieener/agent-skills            # install all 26 skills
+npx skills add sieener/agent-skills --list     # browse before installing
 ```
 
 Or grab individual skills:
 
 ```bash
-npx skills add addyosmani/agent-skills --skill code-review-and-quality   # five-axis review before merge
-npx skills add addyosmani/agent-skills --skill interview-me              # requirements interrogation, one question at a time
-npx skills add addyosmani/agent-skills --skill tdd-workflow   # red-green-refactor, enforced
+npx skills add sieener/agent-skills --skill code-review-and-quality         # five-axis review before merge
+npx skills add sieener/agent-skills --skill interview-me                    # requirements interrogation, one question at a time
+npx skills add sieener/agent-skills --skill tdd-workflow                    # red-green-refactor, enforced
 ```
 
 Prefer a native integration? Pick your tool below.
