@@ -3,7 +3,7 @@ description: Implement tasks incrementally — build, test, verify, commit. Add 
 disable-model-invocation: true
 ---
 
-Invoke the agent-skills:incremental-implementation skill alongside agent-skills:test-driven-development.
+Invoke the agent-skills:incremental-implementation skill alongside agent-skills:tdd-workflow.
 
 ## Modes
 

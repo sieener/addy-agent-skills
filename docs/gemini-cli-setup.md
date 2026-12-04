@@ -51,7 +51,7 @@ You can also modularize by importing from separate files:
 ```markdown
 # Project Instructions
 
-@skills/test-driven-development/SKILL.md
+@skills/tdd-workflow/SKILL.md
 @skills/incremental-implementation/SKILL.md
 ```
 
@@ -72,7 +72,7 @@ Add these as persistent context for every session:
 
 Install these as skills so they activate only when relevant:
 
-- `test-driven-development` — Activates when implementing logic or fixing bugs
+- `tdd-workflow` — Activates when implementing logic or fixing bugs
 - `spec-driven-development` — Activates when starting a new project or feature
 - `frontend-ui-engineering` — Activates when building UI
 - `security-and-hardening` — Activates during security reviews
@@ -100,7 +100,7 @@ To replicate the `agent-skills` experience from other tools, you can configure a
 You can explicitly load any skill into your current session by referencing it with the `@` symbol in your prompt:
 
 ```markdown
-Use the @skills/test-driven-development/SKILL.md skill to implement this fix.
+Use the @skills/tdd-workflow/SKILL.md skill to implement this fix.
 ```
 
 This is useful when you want to ensure a specific workflow is followed without waiting for auto-discovery.

@@ -111,7 +111,7 @@ This project uses skills installed under `.opencode/skills/` (or a compatible pa
 
 Map the user's intent to the matching skill automatically:
 
-- Feature / new functionality → `spec-driven-development`, then `incremental-implementation` and `test-driven-development`
+- Feature / new functionality → `spec-driven-development`, then `incremental-implementation` and `tdd-workflow`
 - Planning / breakdown → `planning-and-task-breakdown`
 - Bug / failure / unexpected behavior → `debugging-and-error-recovery`
 - Code review → `code-review-and-quality`
@@ -154,7 +154,7 @@ When your project's `AGENTS.md` instructs the agent to use skills, the agent eva
 
 Examples:
 
-- "build a feature" → `incremental-implementation` + `test-driven-development`
+- "build a feature" → `incremental-implementation` + `tdd-workflow`
 - "design a system" → `spec-driven-development`
 - "fix a bug" → `debugging-and-error-recovery`
 - "review this code" → `code-review-and-quality`
@@ -165,7 +165,7 @@ OpenCode does not require slash commands, but if you prefer them see the next se
 
 - DEFINE → `spec-driven-development`
 - PLAN → `planning-and-task-breakdown`
-- BUILD → `incremental-implementation` + `test-driven-development`
+- BUILD → `incremental-implementation` + `tdd-workflow`
 - VERIFY → `debugging-and-error-recovery`
 - REVIEW → `code-review-and-quality`
 - SHIP → `shipping-and-launch`

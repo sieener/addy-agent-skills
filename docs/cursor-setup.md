@@ -22,7 +22,7 @@ Docs: [Rules](https://cursor.com/docs/rules) · [Skills](https://cursor.com/docs
 ### Rules vs skills
 
 - **Rules** — concise, stable (“use conventional commits”, “type-annotate public Python APIs”). Prefer one concern per file; avoid large pasted guides.
-- **Skills** — step-by-step processes from this repo (`test-driven-development`, `code-review-and-quality`, etc.). **Do not** copy entire `SKILL.md` bodies into rules; that duplicates `.cursor/skills/` and wastes context.
+- **Skills** — step-by-step processes from this repo (`tdd-workflow`, `code-review-and-quality`, etc.). **Do not** copy entire `SKILL.md` bodies into rules; that duplicates `.cursor/skills/` and wastes context.
 
 ### Legacy (avoid for new setups)
 
@@ -43,7 +43,7 @@ your-project/
 │   │   └── agent-skills.mdc      # Optional: “use project skills” pointer
 │   └── skills/                   # What Cursor Agent loads
 │       ├── using-agent-skills/
-│       ├── test-driven-development/
+│       ├── tdd-workflow/
 │       ├── code-review-and-quality/
 │       └── …                     # Synced from agent-skills + your own skills
 └── agent-skills/                 # Optional: git submodule or vendor clone
@@ -82,7 +82,7 @@ Each skill folder must contain `SKILL.md` with YAML frontmatter, at minimum:
 
 ```yaml
 ---
-name: test-driven-development
+name: tdd-workflow
 description: Drives development with tests. Use when implementing logic, fixing bugs, or changing behavior.
 ---
 ```
@@ -137,7 +137,7 @@ Project skills in `.cursor/skills/` take precedence for **this** repo’s workfl
 
 1. **Settings → Rules** — project `.mdc` files listed.
 2. **Agent chat** — skills from `.cursor/skills/` appear in the skill list (if your Cursor build exposes it).
-3. Run a task that maps to a skill (e.g. “add a feature with tests first”) without naming the file — agent should open `test-driven-development` when routing works.
+3. Run a task that maps to a skill (e.g. “add a feature with tests first”) without naming the file — agent should open `tdd-workflow` when routing works.
 
 ---
 
@@ -157,7 +157,7 @@ Explicit user phrases (“follow TDD”, “use code-review-and-quality”) stil
 | Clarifying requirements | `interview-me`, `idea-refine`, `spec-driven-development` |
 | Planning tasks | `planning-and-task-breakdown` |
 | Implementing | `incremental-implementation`, `frontend-ui-engineering`, `api-and-interface-design` |
-| Testing | `test-driven-development`, `browser-testing-with-devtools` |
+| Testing | `tdd-workflow`, `browser-testing-with-devtools` |
 | Debugging | `debugging-and-error-recovery` |
 | Reviewing | `code-review-and-quality`, `code-simplification` |
 | Security / performance | `security-and-hardening`, `performance-optimization` |
@@ -207,7 +207,7 @@ Files under `agent-skills/agents/` (e.g. code reviewer persona) are **not** load
 | Stale workflow | Re-`rsync` from `agent-skills/skills/` |
 | Duplicate instructions | Remove skill content from rules; keep one source |
 | Wrong skill picked | Narrow `description` in custom skills; nudge in chat |
-| "An unexpected error occurred on our servers" right after attaching a skill with `/`, and every later message in that chat fails too | Known Cursor-side issue, tracked in [#494](https://github.com/addyosmani/agent-skills/issues/494): Cursor pulls the attached `SKILL.md` into the request and the failure happens on its side, not in the skill. Start a new chat and reference the skill by name in plain text ("Use the test-driven-development skill to …") instead of attaching it. |
+| "An unexpected error occurred on our servers" right after attaching a skill with `/`, and every later message in that chat fails too | Known Cursor-side issue, tracked in [#494](https://github.com/addyosmani/agent-skills/issues/494): Cursor pulls the attached `SKILL.md` into the request and the failure happens on its side, not in the skill. Start a new chat and reference the skill by name in plain text ("Use the tdd-workflow skill to …") instead of attaching it. |
 
 ---
 

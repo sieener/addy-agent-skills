@@ -38,7 +38,7 @@ Copy the relevant `SKILL.md` content into your agent's system prompt, rules file
 
 **Rules file:** Add skill content to your project's rules file (CLAUDE.md, .cursorrules, etc.).
 
-**Conversation:** Reference the skill when giving instructions: "Follow the test-driven-development process for this change."
+**Conversation:** Reference the skill when giving instructions: "Follow the tdd-workflow process for this change."
 
 ### 4. Use the meta-skill for discovery when needed
 
@@ -67,7 +67,7 @@ Rolling out to a real project? The **[Adoption Guide](adoption-guide.md)** cover
 Load three essential skills into your rules file:
 
 1. **spec-driven-development** — For defining what to build
-2. **test-driven-development** — For proving it works
+2. **tdd-workflow** — For proving it works
 3. **code-review-and-quality** — For verifying quality before merge
 
 These three cover the most critical quality gaps in AI-assisted development.
@@ -78,7 +78,7 @@ For comprehensive coverage, load skills by phase:
 
 ```
 Starting a project:  spec-driven-development → planning-and-task-breakdown
-During development:  incremental-implementation + test-driven-development
+During development:  incremental-implementation + tdd-workflow
 Before merge:        code-review-and-quality + security-and-hardening
 Before deploy:       shipping-and-launch
 ```
@@ -131,9 +131,9 @@ The `.claude/commands/` directory contains slash commands for Claude Code:
 | `/spec` | spec-driven-development |
 | `/constraints` | constraint-driven-development |
 | `/plan` | planning-and-task-breakdown |
-| `/build` | incremental-implementation + test-driven-development |
-| `/build auto` | planning-and-task-breakdown → incremental-implementation + test-driven-development (whole plan, one approval) |
-| `/test` | test-driven-development |
+| `/build` | incremental-implementation + tdd-workflow |
+| `/build auto` | planning-and-task-breakdown → incremental-implementation + tdd-workflow (whole plan, one approval) |
+| `/test` | tdd-workflow |
 | `/review` | code-review-and-quality |
 | `/code-simplify` | code-simplification |
 | `/ship` | shipping-and-launch |
@@ -152,7 +152,7 @@ The `references/` directory contains supplementary checklists:
 
 | Reference | Use With |
 |-----------|----------|
-| `testing-patterns.md` | test-driven-development |
+| `testing-patterns.md` | tdd-workflow |
 | `performance-checklist.md` | performance-optimization |
 | `security-checklist.md` | security-and-hardening |
 | `accessibility-checklist.md` | frontend-ui-engineering |
@@ -196,7 +196,7 @@ This doesn't need the `/spec` and `/plan` wrappers — plain requests work in an
 ## Tips
 
 1. **Start with spec-driven-development** for any non-trivial work
-2. **Always load test-driven-development** when writing code
+2. **Always load tdd-workflow** when writing code
 3. **Don't skip verification steps** — they're the whole point
 4. **Load skills selectively** — more context isn't always better
 5. **Use the agents for review** — different perspectives catch different issues

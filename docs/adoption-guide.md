@@ -38,7 +38,7 @@ Run the lifecycle in order for the project's first real feature:
 ```
 /spec   →  SPEC.md            (spec-driven-development)
 /plan   →  tasks/plan.md      (planning-and-task-breakdown)
-/build  →  one slice at a time (incremental-implementation + test-driven-development)
+/build  →  one slice at a time (incremental-implementation + tdd-workflow)
 /review →  before every merge  (code-review-and-quality)
 /ship   →  when going live     (shipping-and-launch)
 ```
@@ -47,7 +47,7 @@ Run the lifecycle in order for the project's first real feature:
 
 ### From the start, treat these as always-on
 
-- **test-driven-development**, coverage debt is cheapest to avoid at zero.
+- **tdd-workflow**, coverage debt is cheapest to avoid at zero.
 - **git-workflow-and-versioning**, atomic commits and ~100-line changes are habits, not retrofits.
 - **security-and-hardening**, auth, input validation, and secrets handling are structural; bolting them on later is a migration project.
 - **documentation-and-adrs**, the first architectural decisions are exactly the ones nobody will remember the _why_ of in two years. An ADR now prevents the brownfield archaeology described in Path B.
@@ -87,7 +87,7 @@ Goal: the agent understands the codebase before it modifies anything.
 
 Goal: every area the agent will touch gets a safety net first.
 
-- **`test-driven-development`, applied selectively.** Don't aim for global coverage; aim for coverage _where change is planned_. For untested legacy behavior, write characterization tests, tests that pin down what the code currently does, right or wrong, before any modification. The Beyonce Rule applies: if the agent liked a behavior enough to depend on it, it should have put a test on it.
+- **`tdd-workflow`, applied selectively.** Don't aim for global coverage; aim for coverage _where change is planned_. For untested legacy behavior, write characterization tests, tests that pin down what the code currently does, right or wrong, before any modification. The Beyonce Rule applies: if the agent liked a behavior enough to depend on it, it should have put a test on it.
 - **`code-simplification` on the worst hotspots.** Chesterton's Fence is the operative principle: the skill forces the agent to understand _why_ code exists before removing it. Behavior-preserving simplification plus characterization tests is the lowest-risk way to make legacy code changeable.
 - **`git-workflow-and-versioning` everywhere.** Small atomic commits matter _more_ in brownfield: when a change to old code breaks something subtle, a ~100-line commit is bisectable; a 2,000-line "modernization" commit is not.
 

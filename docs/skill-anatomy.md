@@ -182,7 +182,7 @@ This is about skill *content*; the portability of `references/` *paths* is a sep
 Reference other skills by name:
 
 ```markdown
-Follow the `test-driven-development` skill for writing tests.
+Follow the `tdd-workflow` skill for writing tests.
 If the build breaks, use the `debugging-and-error-recovery` skill.
 ```
 

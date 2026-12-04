@@ -33,7 +33,7 @@
       },
       {
         "prompt": "Write integration tests for the payments API",
-        "owner": "test-driven-development"
+        "owner": "tdd-workflow"
       },
       {
         "prompt": "This test started failing right after this change, here is the diff, what broke?",
