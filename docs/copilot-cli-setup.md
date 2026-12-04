@@ -14,13 +14,13 @@ copilot plugin install agent-skills@sieener-agent-skills
 **Directly from the repository**, without registering a marketplace:
 
 ```bash
-copilot plugin install addyosmani/agent-skills
+copilot plugin install sieener/agent-skills
 ```
 
 **From a local clone**, for a session-scoped development install:
 
 ```bash
-git clone https://github.com/addyosmani/agent-skills.git
+git clone https://github.com/sieener/agent-skills.git
 copilot --plugin-dir /path/to/agent-skills
 ```
 
