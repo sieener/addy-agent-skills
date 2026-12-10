@@ -733,8 +733,18 @@ rt_hook_event "$PROJ" "" "" 2>/dev/null || true
 assert_eq "file replaced by an outward link is not written" "untouched" "$(cat "$OUT/swap-target")"
 assert_eq "its backup is kept" "1" "$(ls "$PROJ/.claude/.simplify-ignore-cache"/*.bak 2>/dev/null | wc -l | tr -d ' ')"
 
+# -- Test 26: a name the record cannot hold is never filtered --
+printf '\nTest 26: A file name with a newline leaves its neighbours alone\n'
+PROJ="$TMPDIR/rt26"; mkdir -p "$PROJ"
+printf 'untouched\n' > "$PROJ/.env"
+RT="$PROJ/.env"$'\n'"x"
+printf '# simplify-ignore-start\nOTHER=1\n# simplify-ignore-end\n' > "$RT"
+rt_hook_event "$PROJ" "Read" "$RT" 2>/dev/null || true
+rt_hook_event "$PROJ" "" "" 2>/dev/null || true
+assert_eq "sibling file unchanged" "untouched" "$(cat "$PROJ/.env")"
+
 else
-  printf '\nTests 14-25 skipped: jq not available (hook no-ops without it)\n'
+  printf '\nTests 14-26 skipped: jq not available (hook no-ops without it)\n'
 fi
 
 # ── Summary ──────────────────────────────────────────────────────────────

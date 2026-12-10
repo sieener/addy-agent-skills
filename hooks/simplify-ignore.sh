@@ -447,6 +447,9 @@ if [ "$TOOL_NAME" = "Read" ]; then
   case "$(basename "$FILE_PATH")" in simplify-ignore*|SIMPLIFY-IGNORE*) exit 0 ;; esac
   # A file outside the project could not be restored, so it is never filtered.
   REAL=$(resolve_in_root "$FILE_PATH") || exit 0
+  # The record keeps a path on one line, so a name with a newline is never filtered.
+  case "$REAL" in *"
+"*) exit 0 ;; esac
 
   mkdir -p "$CACHE"
   ID=$(file_id "$FILE_PATH")
