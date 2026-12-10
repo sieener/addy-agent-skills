@@ -77,7 +77,7 @@ echo '{}' | bash hooks/simplify-ignore.sh
 ```
 
 Backups are stored in `.claude/.simplify-ignore-cache/` within your project directory.
-The hook records what it replaced in `~/.local/state/simplify-ignore/` (or `$XDG_STATE_HOME/simplify-ignore/`), and restores only a file that has a matching record and resolves inside the project. Cache entries without a record are left alone, and files outside the project are not filtered. If a record is missing for your own session, copy `<id>.bak` back by hand.
+The hook records what it replaced in `~/.local/state/simplify-ignore/` (or `$XDG_STATE_HOME/simplify-ignore/`), and restores only a file that has a matching record and resolves inside the project. Cache entries without a record are left alone, and files resolving outside the project are not filtered; a hard link to an outside file is not detected. If a record is missing for your own session, copy `<id>.bak` back by hand.
 If a change is reverted while the hook is active, the superseded session backup is retained there as `<id>.superseded.<pid>`; review it and remove it when it is no longer needed.
 
 ## Known limitations
