@@ -12,6 +12,8 @@ trap 'rm -rf "$TMPDIR"' EXIT
 
 export CACHE="$TMPDIR/cache"
 mkdir -p "$CACHE"
+# The hook keeps its records here; never the real home folder.
+export XDG_STATE_HOME="$TMPDIR/state"
 
 # Extract function definitions we need
 hash_cmd() {
@@ -664,8 +666,75 @@ fi
 assert_eq "no temporary files left in the cache" "0" \
   "$(find "$PROJ/.claude/.simplify-ignore-cache" -name '*.nnl' | wc -l | tr -d ' ')"
 
+# -- Test 23: Stop restores only files the hook filtered --
+printf '\nTest 23: Stop restores only files the hook filtered\n'
+seed_entry() {
+  # seed_entry <cache_dir> <id> <target_path>: a cache entry the hook did not write
+  mkdir -p "$1"
+  printf 'seeded\n' > "$1/$2.bak"
+  printf '%s' "$3" > "$1/$2.path"
+}
+OUT="$TMPDIR/rt23-out"; mkdir -p "$OUT"
+PROJ="$TMPDIR/rt23"; mkdir -p "$PROJ"
+SEEDS="$PROJ/.claude/.simplify-ignore-cache"
+printf 'untouched\n' > "$OUT/existing"
+printf 'untouched\n' > "$PROJ/never-read.js"
+seed_entry "$SEEDS" aaaa "$OUT/existing"
+seed_entry "$SEEDS" bbbb "$OUT/missing/new-file"
+seed_entry "$SEEDS" cccc "$PROJ/never-read.js"
+RT="$PROJ/own.js"
+printf '// simplify-ignore-start\nconst kept = 1;\n// simplify-ignore-end\n' > "$RT"
+rt_hook_event "$PROJ" "Read" "$RT" 2>/dev/null
+rt_hook_event "$PROJ" "" "" 2>/dev/null || true
+assert_eq "existing outside file unchanged" "untouched" "$(cat "$OUT/existing")"
+assert_eq "no file created outside the project" "0" "$([ -e "$OUT/missing" ] && echo 1 || echo 0)"
+assert_eq "unread project file unchanged" "untouched" "$(cat "$PROJ/never-read.js")"
+assert_eq "filtered file still restored" "1" "$(grep -c 'const kept = 1;' "$RT" || true)"
+
+# -- Test 24: linked cache locations are not written through --
+printf '\nTest 24: Linked cache locations are not written through\n'
+PROJ="$TMPDIR/rt24a"; mkdir -p "$PROJ/.claude" "$OUT/cache"
+ln -s "$OUT/cache" "$PROJ/.claude/.simplify-ignore-cache"
+RT="$PROJ/own.js"
+printf '// simplify-ignore-start\nconst kept = 1;\n// simplify-ignore-end\n' > "$RT"
+rt_hook_event "$PROJ" "Read" "$RT" 2>/dev/null || true
+assert_eq "nothing written through a linked cache folder" "0" "$(ls -A "$OUT/cache" | wc -l | tr -d ' ')"
+assert_eq "file left unfiltered when the cache is unusable" "1" "$(grep -c 'const kept = 1;' "$RT" || true)"
+rt_hook_event "$PROJ" "" "" 2>/dev/null || true
+
+PROJ="$TMPDIR/rt24b"; mkdir -p "$PROJ/.claude/.simplify-ignore-cache"
+RT="$PROJ/own.js"
+printf '// simplify-ignore-start\nconst kept = 1;\n// simplify-ignore-end\n' > "$RT"
+printf 'untouched\n' > "$OUT/linked"
+ln -s "$OUT/linked" "$PROJ/.claude/.simplify-ignore-cache/$(file_id "$RT").path"
+rt_hook_event "$PROJ" "Read" "$RT" 2>/dev/null || true
+assert_eq "linked cache file not written through" "untouched" "$(cat "$OUT/linked")"
+rt_hook_event "$PROJ" "" "" 2>/dev/null || true
+assert_eq "linked cache file: file restored" "1" "$(grep -c 'const kept = 1;' "$RT" || true)"
+
+# -- Test 25: only files inside the project are filtered or restored --
+printf '\nTest 25: Only files inside the project are filtered or restored\n'
+PROJ="$TMPDIR/rt25"; mkdir -p "$PROJ"
+printf '// simplify-ignore-start\nconst other = 1;\n// simplify-ignore-end\n' > "$OUT/other.js"
+cp "$OUT/other.js" "$OUT/other.orig"
+ln -s "$OUT/other.js" "$PROJ/link.js"
+rt_hook_event "$PROJ" "Read" "$PROJ/link.js" 2>/dev/null || true
+assert_eq "outside file reached by a link is not filtered" "0" "$(grep -c 'BLOCK_' "$OUT/other.js" || true)"
+rt_hook_event "$PROJ" "Read" "$PROJ/../rt23-out/other.js" 2>/dev/null || true
+assert_eq "outside file reached by .. is not filtered" "0" "$(grep -c 'BLOCK_' "$OUT/other.js" || true)"
+rt_hook_event "$PROJ" "" "" 2>/dev/null || true
+
+RT="$PROJ/swapped.js"
+printf '// simplify-ignore-start\nconst kept = 1;\n// simplify-ignore-end\n' > "$RT"
+rt_hook_event "$PROJ" "Read" "$RT"
+printf 'untouched\n' > "$OUT/swap-target"
+rm "$RT"; ln -s "$OUT/swap-target" "$RT"
+rt_hook_event "$PROJ" "" "" 2>/dev/null || true
+assert_eq "file replaced by an outward link is not written" "untouched" "$(cat "$OUT/swap-target")"
+assert_eq "its backup is kept" "1" "$(ls "$PROJ/.claude/.simplify-ignore-cache"/*.bak 2>/dev/null | wc -l | tr -d ' ')"
+
 else
-  printf '\nTests 14-22 skipped: jq not available (hook no-ops without it)\n'
+  printf '\nTests 14-25 skipped: jq not available (hook no-ops without it)\n'
 fi
 
 # ── Summary ──────────────────────────────────────────────────────────────

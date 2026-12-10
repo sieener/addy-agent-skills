@@ -12,6 +12,10 @@
 # The real content is that file with its placeholders expanded; the backup
 # holds the last state the hook itself saw.
 #
+# The cache sits in the project, so its contents are not trusted on their own:
+# the hook records what it replaced under the user's state folder, and writes a
+# file back only when that record matches and the file is inside the project.
+#
 # Dependencies: jq, shasum or sha1sum (auto-detected)
 
 set -euo pipefail
@@ -65,11 +69,62 @@ escape_glob() {
   printf '%s' "$s"
 }
 
+# -- resolve_in_root: physical path of $1, only if it lies under the project --
+# Follows links, including a link as the last component; parts that do not
+# exist yet are kept as written. Returns 1 for anything outside ROOT.
+resolve_in_root() {
+  local p="$1" target tail dir hops=0
+  case "$p" in /*) ;; *) p="$PWD/$p" ;; esac
+  while [ -L "$p" ]; do
+    hops=$((hops + 1))
+    [ "$hops" -le 40 ] || return 1
+    target=$(readlink "$p") || return 1
+    case "$target" in /*) p="$target" ;; *) p="$(dirname "$p")/$target" ;; esac
+  done
+  tail=$(basename "$p"); dir=$(dirname "$p")
+  while [ ! -d "$dir" ]; do
+    { [ -L "$dir" ] || [ -e "$dir" ]; } && return 1
+    tail="$(basename "$dir")/$tail"; dir=$(dirname "$dir")
+  done
+  case "/$tail/" in */../*|*/./*) return 1 ;; esac
+  dir=$(CDPATH='' cd -P -- "$dir" 2>/dev/null && pwd -P) || return 1
+  case "$dir/$tail/" in "${ROOT%/}/"*) printf '%s' "${dir%/}/$tail" ;; *) return 1 ;; esac
+}
+
+ROOT=$(CDPATH='' cd -P -- "${CLAUDE_PROJECT_DIR:-.}" 2>/dev/null && pwd -P) || exit 0
+case "${XDG_STATE_HOME:-}" in
+  /*) STATE_HOME="$XDG_STATE_HOME" ;;
+  *) STATE_HOME="${HOME:?}/.local/state" ;;
+esac
+STATE="$STATE_HOME/simplify-ignore/$(file_id "$ROOT")"
+if ! resolve_in_root "$CACHE" >/dev/null; then
+  printf 'Warning: %s leads outside the project; simplify-ignore does nothing\n' "$CACHE" >&2
+  exit 0
+fi
+
+# -- records: what the hook itself replaced (backup checksum, then file path) --
+content_sum() { hash_cmd < "$1" | cut -d' ' -f1; }
+# Never write through a link found in the cache.
+backup() { rm -f "$2"; cp -p "$1" "$2" 2>/dev/null || cp "$1" "$2"; }
+record() {
+  ( umask 077; mkdir -p "$STATE" )
+  printf '%s\n%s\n' "$(content_sum "$CACHE/$1.bak")" "$2" > "$STATE/$1"
+}
+# True when the backup of id $1 is the one recorded; sets RECORDED to its file.
+recorded() {
+  local bak="$CACHE/$1.bak" sum
+  RECORDED=""
+  [ -f "$STATE/$1" ] && [ -f "$bak" ] && [ ! -L "$bak" ] || return 1
+  { IFS= read -r sum && IFS= read -r RECORDED; } < "$STATE/$1" || return 1
+  [ "$sum" = "$(content_sum "$bak")" ]
+}
+
 # ── filter_file: replace simplify-ignore blocks with BLOCK_<hash> placeholders ─
 # Reads $1 (source), writes filtered version to $2 (dest), saves blocks to cache.
 # Returns 0 if blocks were found, 1 if none.
 filter_file() {
   local src="$1" dest="$2" fid="$3"
+  rm -f "$dest"
   : > "$dest"
   rm -f "$CACHE/${fid}".block.* "$CACHE/${fid}".reason.* "$CACHE/${fid}".prefix.* "$CACHE/${fid}".suffix.*
 
@@ -308,6 +363,7 @@ set_aside_backup() {
   local f="$1" fid="$2" kept
   cmp -s "$CACHE/${fid}.bak" "$f" && return 0
   kept="$CACHE/${fid}.superseded.$$"
+  rm -f "$kept"
   cp "$CACHE/${fid}.bak" "$kept"
   printf 'simplify-ignore: %s was put back whole while filtered (git checkout, stash, undo); keeping it. The previous session state is kept at %s\n' \
     "$f" "$kept" >&2
@@ -316,12 +372,19 @@ set_aside_backup() {
 # ── Stop: expand each cached file in place, backup only as fallback ──────────
 if [ -z "$TOOL_NAME" ]; then
   [ -d "$CACHE" ] || exit 0
-  for bak in "$CACHE"/*.bak; do
-    [ -f "$bak" ] || continue
-    fid="${bak##*/}"; fid="${fid%.bak}"
-    pathfile="$CACHE/${fid}.path"
-    [ -f "$pathfile" ] || { rm -f "$bak"; continue; }
-    orig=$(cat "$pathfile")
+  for rec in "$STATE"/*; do
+    [ -f "$rec" ] || continue
+    fid="${rec##*/}"; bak="$CACHE/${fid}.bak"
+    if ! recorded "$fid"; then
+      [ -e "$bak" ] || { rm -f "$rec"; continue; }
+      printf 'Warning: %s is not the backup the hook wrote; nothing restored from it\n' "$bak" >&2
+      continue
+    fi
+    orig="$RECORDED"
+    if [ "$(resolve_in_root "$orig")" != "$orig" ]; then
+      printf 'Warning: %s no longer resolves to the file that was filtered; backup kept at %s\n' "$orig" "$bak" >&2
+      continue
+    fi
     if [ -f "$orig" ]; then
       # A change can reach the file through a route that fires no Edit or Write
       # event (a Bash command, a formatter, an external editor), and the backup
@@ -343,6 +406,7 @@ if [ -z "$TOOL_NAME" ]; then
         # surviving placeholders expanded) before the backup overwrites it, so
         # the work is recoverable rather than lost.
         rewritten="$CACHE/${fid}.recovered"
+        rm -f "$rewritten"
         if has_placeholders "$orig" "$fid"; then
           expand_file "$orig" "$rewritten" "$fid" 2>/dev/null
         else
@@ -352,13 +416,17 @@ if [ -z "$TOOL_NAME" ]; then
         printf 'Warning: a BLOCK_ placeholder is missing from %s, restored from backup. Rewrite kept at %s\n' \
           "$orig" "$rewritten" >&2
       fi
-      rm -f "$bak" "$pathfile" "$CACHE/${fid}".block.* "$CACHE/${fid}".reason.* "$CACHE/${fid}".prefix.* "$CACHE/${fid}".suffix.*
+      rm -f "$bak" "$rec" "$CACHE/${fid}".block.* "$CACHE/${fid}".reason.* "$CACHE/${fid}".prefix.* "$CACHE/${fid}".suffix.*
       rmdir "$CACHE/${fid}.lock" 2>/dev/null || true
     else
       # File was moved/deleted — save backup as .recovered, don't destroy it
-      mkdir -p "$(dirname "${orig}.recovered")"
+      if [ -e "${orig}.recovered" ] || [ -L "${orig}.recovered" ]; then
+        printf 'Warning: %s was moved/deleted and %s.recovered already exists. Original kept at %s\n' "$orig" "$orig" "$bak" >&2
+        continue
+      fi
+      mkdir -p "$(dirname "$orig")"
       mv "$bak" "${orig}.recovered"
-      rm -f "$pathfile" "$CACHE/${fid}".block.* "$CACHE/${fid}".reason.* "$CACHE/${fid}".prefix.* "$CACHE/${fid}".suffix.*
+      rm -f "$rec" "$CACHE/${fid}".block.* "$CACHE/${fid}".reason.* "$CACHE/${fid}".prefix.* "$CACHE/${fid}".suffix.*
       rmdir "$CACHE/${fid}.lock" 2>/dev/null || true
       printf 'Warning: %s was moved/deleted. Recovered original to %s.recovered\n' "$orig" "$orig" >&2
     fi
@@ -377,6 +445,8 @@ fi
 if [ "$TOOL_NAME" = "Read" ]; then
   [ -f "$FILE_PATH" ] || exit 0
   case "$(basename "$FILE_PATH")" in simplify-ignore*|SIMPLIFY-IGNORE*) exit 0 ;; esac
+  # A file outside the project could not be restored, so it is never filtered.
+  REAL=$(resolve_in_root "$FILE_PATH") || exit 0
 
   mkdir -p "$CACHE"
   ID=$(file_id "$FILE_PATH")
@@ -385,7 +455,7 @@ if [ "$TOOL_NAME" = "Read" ]; then
   # unless the real file was put back meanwhile (git checkout, stash, undo):
   # skipping then would show the model every protected block, so take that
   # file as the new original and filter it again.
-  if [ -f "$CACHE/${ID}.bak" ]; then
+  if recorded "$ID"; then
     file_is_whole "$FILE_PATH" "$ID" || exit 0
     set_aside_backup "$FILE_PATH" "$ID"
     REFILTER=1
@@ -408,8 +478,8 @@ if [ "$TOOL_NAME" = "Read" ]; then
   fi
 
   # Back up the original (preserve trailing newline status)
-  cp -p "$FILE_PATH" "$CACHE/${ID}.bak" 2>/dev/null || cp "$FILE_PATH" "$CACHE/${ID}.bak"
-  printf '%s' "$FILE_PATH" > "$CACHE/${ID}.path"
+  backup "$FILE_PATH" "$CACHE/${ID}.bak"
+  record "$ID" "$REAL"
 
   # Filter in-place (cat > preserves inode and permissions)
   FILTERED="$CACHE/${ID}.$$.tmp"
@@ -418,7 +488,7 @@ if [ "$TOOL_NAME" = "Read" ]; then
     cat "$FILTERED" > "$FILE_PATH"
     rm -f "$FILTERED"
   else
-    rm -f "$FILTERED" "$CACHE/${ID}.bak" "$CACHE/${ID}.path"
+    rm -f "$FILTERED" "$CACHE/${ID}.bak" "$STATE/$ID"
     rmdir "$CACHE/${ID}.lock" 2>/dev/null || true
   fi
   exit 0
@@ -427,7 +497,7 @@ fi
 # ── PostToolUse Edit|Write: expand, then re-filter ────────────────────────────
 if [ "$TOOL_NAME" = "Edit" ] || [ "$TOOL_NAME" = "Write" ]; then
   ID=$(file_id "$FILE_PATH")
-  [ -f "$CACHE/${ID}.bak" ] || exit 0
+  recorded "$ID" && [ "$(resolve_in_root "$FILE_PATH")" = "$RECORDED" ] || exit 0
   ls "$CACHE/${ID}".block.* >/dev/null 2>&1 || exit 0
 
   # The edit removed a placeholder. Expanding now would save a backup without
@@ -451,7 +521,8 @@ if [ "$TOOL_NAME" = "Edit" ] || [ "$TOOL_NAME" = "Write" ]; then
   rm -f "$EXPANDED"
 
   # Save expanded version as new backup (this is the "real" file with model's changes)
-  cp "$FILE_PATH" "$CACHE/${ID}.bak"
+  backup "$FILE_PATH" "$CACHE/${ID}.bak"
+  record "$ID" "$RECORDED"
 
   # Re-filter in-place so the file on disk stays with placeholders
   FILTERED="$CACHE/${ID}.$$.tmp"
