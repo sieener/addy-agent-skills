@@ -66,7 +66,7 @@ Rolling out to a real project? The **[Adoption Guide](adoption-guide.md)** cover
 
 Load three essential skills into your rules file:
 
-1. **spec-driven-development** — For defining what to build
+1. **addy-spec-driven-development** — For defining what to build
 2. **tdd-workflow** — For proving it works
 3. **addy-code-review-and-quality** — For verifying quality before merge
 
@@ -77,10 +77,10 @@ These three cover the most critical quality gaps in AI-assisted development.
 For comprehensive coverage, load skills by phase:
 
 ```
-Starting a project:  spec-driven-development → planning-and-task-breakdown
+Starting a project:  addy-spec-driven-development → addy-planning-and-task-breakdown
 During development:  addy-incremental-implementation + tdd-workflow
-Before merge:        addy-code-review-and-quality + security-and-hardening
-Before deploy:       shipping-and-launch
+Before merge:        addy-code-review-and-quality + addy-security-and-hardening
+Before deploy:       addy-shipping-and-launch
 ```
 
 ### Context-Aware Loading
@@ -128,15 +128,15 @@ The `.claude/commands/` directory contains slash commands for Claude Code:
 
 | Command | Skill Invoked |
 |---------|---------------|
-| `/spec` | spec-driven-development |
+| `/spec` | addy-spec-driven-development |
 | `/constraints` | addy-constraint-driven-development |
-| `/plan` | planning-and-task-breakdown |
+| `/plan` | addy-planning-and-task-breakdown |
 | `/build` | addy-incremental-implementation + tdd-workflow |
-| `/build auto` | planning-and-task-breakdown → addy-incremental-implementation + tdd-workflow (whole plan, one approval) |
+| `/build auto` | addy-planning-and-task-breakdown → addy-incremental-implementation + tdd-workflow (whole plan, one approval) |
 | `/test` | tdd-workflow |
 | `/review` | addy-code-review-and-quality |
 | `/code-simplify` | addy-code-simplification |
-| `/ship` | shipping-and-launch |
+| `/ship` | addy-shipping-and-launch |
 | `/webperf` | web-performance-auditor (specialist agent, web apps only) |
 | `/a11y` | addy-accessibility-engineering + accessibility-auditor (specialist audit, interfaces only) |
 
@@ -154,7 +154,7 @@ The `references/` directory contains supplementary checklists:
 |-----------|----------|
 | `testing-patterns.md` | tdd-workflow |
 | `performance-checklist.md` | addy-performance-optimization |
-| `security-checklist.md` | security-and-hardening |
+| `security-checklist.md` | addy-security-and-hardening |
 | `accessibility-checklist.md` | addy-frontend-ui-engineering |
 | `definition-of-done.md` | all skills / every change |
 | `observability-checklist.md` | addy-observability-and-instrumentation |
@@ -195,7 +195,7 @@ This doesn't need the `/spec` and `/plan` wrappers — plain requests work in an
 
 ## Tips
 
-1. **Start with spec-driven-development** for any non-trivial work
+1. **Start with addy-spec-driven-development** for any non-trivial work
 2. **Always load tdd-workflow** when writing code
 3. **Don't skip verification steps** — they're the whole point
 4. **Load skills selectively** — more context isn't always better

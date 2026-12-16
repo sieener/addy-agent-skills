@@ -22,7 +22,7 @@
       },
       {
         "prompt": "Harden this endpoint against SQL injection",
-        "owner": "security-and-hardening"
+        "owner": "addy-security-and-hardening"
       }
     ]
   },

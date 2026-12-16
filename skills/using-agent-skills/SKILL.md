@@ -18,21 +18,21 @@ Task arrives
     │
     ├── Don't know what you want yet? ──────→ addy-interview-me
     ├── Have a rough concept, need variants? → addy-idea-refine
-    ├── New project/feature/change? ──→ spec-driven-development
+    ├── New project/feature/change? ──→ addy-spec-driven-development
     ├── No quality bar written down? ──→ addy-constraint-driven-development
-    ├── Have a spec, need tasks? ──────→ planning-and-task-breakdown
+    ├── Have a spec, need tasks? ──────→ addy-planning-and-task-breakdown
     ├── Implementing code? ────────────→ addy-incremental-implementation
     │   ├── UI work? ─────────────────→ addy-frontend-ui-engineering
     │   ├── API work? ────────────────→ addy-api-and-interface-design
     │   ├── Need better context? ─────→ addy-context-engineering
-    │   ├── Need doc-verified code? ───→ source-driven-development
+    │   ├── Need doc-verified code? ───→ addy-source-driven-development
     │   └── Stakes high / unfamiliar code? ──→ addy-doubt-driven-development
     ├── Writing/running tests? ────────→ tdd-workflow
     │   └── Browser-based? ───────────→ addy-browser-testing-with-devtools
     ├── Something broke? ──────────────→ addy-debugging-and-error-recovery
     ├── Reviewing code? ───────────────→ addy-code-review-and-quality
     │   ├── Too complex? ─────────────→ addy-code-simplification
-    │   ├── Security concerns? ───────→ security-and-hardening
+    │   ├── Security concerns? ───────→ addy-security-and-hardening
     │   ├── Performance concerns? ────→ addy-performance-optimization
     │   └── Accessibility concerns? ──→ addy-accessibility-engineering
     ├── Committing/branching? ─────────→ addy-git-workflow-and-versioning
@@ -40,7 +40,7 @@ Task arrives
     ├── Deprecating/migrating? ────────→ addy-deprecation-and-migration
     ├── Writing docs/ADRs? ───────────→ addy-documentation-and-adrs
     ├── Adding logs/metrics/alerts? ───→ addy-observability-and-instrumentation
-    └── Deploying/launching? ─────────→ shipping-and-launch
+    └── Deploying/launching? ─────────→ addy-shipping-and-launch
 ```
 
 ## Core Operating Behaviors
@@ -135,9 +135,9 @@ These are the subtle errors that look like productivity but create problems:
 
 2. **Skills are workflows, not suggestions.** Follow the steps in order. Don't skip verification steps.
 
-3. **Multiple skills can apply.** A feature implementation might involve `addy-idea-refine` → `spec-driven-development` → `planning-and-task-breakdown` → `addy-incremental-implementation` → `tdd-workflow` → `addy-code-review-and-quality` → `addy-code-simplification` → `shipping-and-launch` in sequence.
+3. **Multiple skills can apply.** A feature implementation might involve `addy-idea-refine` → `addy-spec-driven-development` → `addy-planning-and-task-breakdown` → `addy-incremental-implementation` → `tdd-workflow` → `addy-code-review-and-quality` → `addy-code-simplification` → `addy-shipping-and-launch` in sequence.
 
-4. **When in doubt, start with a spec.** If the task is non-trivial and there's no spec, begin with `spec-driven-development`.
+4. **When in doubt, start with a spec.** If the task is non-trivial and there's no spec, begin with `addy-spec-driven-development`.
 
 ## Lifecycle Sequence
 
@@ -146,10 +146,10 @@ For a complete feature, the typical skill sequence is:
 ```
 1.  addy-interview-me                → Extract what the user actually wants
 2.  addy-idea-refine                 → Refine vague ideas
-3.  spec-driven-development     → Define what we're building
-4.  planning-and-task-breakdown → Break into verifiable chunks
+3.  addy-spec-driven-development     → Define what we're building
+4.  addy-planning-and-task-breakdown → Break into verifiable chunks
 5.  addy-context-engineering         → Load the right context
-6.  source-driven-development   → Verify against official docs
+6.  addy-source-driven-development   → Verify against official docs
 7.  addy-incremental-implementation  → Build slice by slice
 8.  addy-observability-and-instrumentation → Instrument as you build (runs parallel with 7-9, not after)
 9.  addy-doubt-driven-development    → Cross-examine non-trivial decisions in-flight
@@ -159,7 +159,7 @@ For a complete feature, the typical skill sequence is:
 13. addy-git-workflow-and-versioning → Clean commit history
 14. addy-documentation-and-adrs      → Document decisions
 15. addy-deprecation-and-migration   → Retire old systems and move users safely when needed
-16. shipping-and-launch         → Deploy safely
+16. addy-shipping-and-launch         → Deploy safely
 ```
 
 Not every task needs every skill. A bug fix might only need: `addy-debugging-and-error-recovery` → `tdd-workflow` → `addy-code-review-and-quality`.
@@ -170,10 +170,10 @@ Not every task needs every skill. A bug fix might only need: `addy-debugging-and
 |-------|-------|-----------------|
 | Define | addy-interview-me | Surface what the user actually wants before any plan, spec, or code exists |
 | Define | addy-idea-refine | Refine ideas through structured divergent and convergent thinking |
-| Define | spec-driven-development | Requirements and acceptance criteria before code |
-| Plan | planning-and-task-breakdown | Decompose into small, verifiable tasks |
+| Define | addy-spec-driven-development | Requirements and acceptance criteria before code |
+| Plan | addy-planning-and-task-breakdown | Decompose into small, verifiable tasks |
 | Build | addy-incremental-implementation | Thin vertical slices, test each before expanding |
-| Build | source-driven-development | Verify against official docs before implementing |
+| Build | addy-source-driven-development | Verify against official docs before implementing |
 | Build | addy-doubt-driven-development | Adversarial fresh-context review of every non-trivial decision |
 | Build | addy-context-engineering | Right context at the right time |
 | Build | addy-frontend-ui-engineering | Production-quality UI with accessibility |
@@ -183,7 +183,7 @@ Not every task needs every skill. A bug fix might only need: `addy-debugging-and
 | Verify | addy-debugging-and-error-recovery | Reproduce → localize → fix → guard |
 | Review | addy-code-review-and-quality | Five-axis review with quality gates |
 | Review | addy-code-simplification | Preserve behavior while reducing unnecessary complexity |
-| Review | security-and-hardening | OWASP prevention, input validation, least privilege |
+| Review | addy-security-and-hardening | OWASP prevention, input validation, least privilege |
 | Review | addy-performance-optimization | Measure first, optimize only what matters |
 | Review | addy-accessibility-engineering | Audit an existing interface for WCAG 2.2 AA and remediate the violations found |
 | Ship | addy-git-workflow-and-versioning | Atomic commits, clean history |
@@ -191,4 +191,4 @@ Not every task needs every skill. A bug fix might only need: `addy-debugging-and
 | Ship | addy-deprecation-and-migration | Remove old systems and migrate users safely |
 | Ship | addy-documentation-and-adrs | Document the why, not just the what |
 | Ship | addy-observability-and-instrumentation | Structured logs, RED metrics, traces, symptom-based alerts |
-| Ship | shipping-and-launch | Pre-launch checklist, monitoring, rollback plan |
+| Ship | addy-shipping-and-launch | Pre-launch checklist, monitoring, rollback plan |

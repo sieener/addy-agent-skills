@@ -45,8 +45,8 @@ test('passes when producers and consumers use the canonical artifact paths', () 
   writeFile(root, '.claude/commands/spec.md', 'Save the spec as `SPEC.md` in the project root.\n');
   writeFile(root, '.claude/commands/plan.md', 'Save the plan to `tasks/plan.md` and task list to `tasks/todo.md`.\n');
   writeFile(root, '.claude/commands/build.md', 'Look for a spec at `SPEC.md`, `docs/SPEC.md`, or under `spec/`. Require `tasks/plan.md`.\n');
-  writeFile(root, 'skills/spec-driven-development/SKILL.md', 'Save the plan to `tasks/plan.md` and the task list to `tasks/todo.md`.\n');
-  writeFile(root, 'skills/planning-and-task-breakdown/SKILL.md', 'Save to `tasks/plan.md` and `tasks/todo.md`.\n');
+  writeFile(root, 'skills/addy-spec-driven-development/SKILL.md', 'Save the plan to `tasks/plan.md` and the task list to `tasks/todo.md`.\n');
+  writeFile(root, 'skills/addy-planning-and-task-breakdown/SKILL.md', 'Save to `tasks/plan.md` and `tasks/todo.md`.\n');
 
   const result = run(root);
 
@@ -94,7 +94,7 @@ test('ignores non-artifact markdown references (no false positives)', () => {
   const root = makeSandbox();
   writeFile(
     root,
-    'skills/spec-driven-development/SKILL.md',
+    'skills/addy-spec-driven-development/SKILL.md',
     'See `SKILL.md` and `references/testing-patterns.md`. Save the plan to `tasks/plan.md`.\n',
   );
 
@@ -108,7 +108,7 @@ test('does not mistake the tail of an unrelated filename for an artifact path', 
   const root = makeSandbox();
   writeFile(
     root,
-    'skills/planning-and-task-breakdown/SKILL.md',
+    'skills/addy-planning-and-task-breakdown/SKILL.md',
     'Attach `test-plan.md` and `release_todo.md`. Save the plan to `tasks/plan.md`.\n',
   );
 
@@ -192,8 +192,8 @@ test('guards the Copilot setup doc, whose prompt-file aliases name the artifacts
   assert.match(result.stdout, /specs\/\[name\]\/spec\.md/);
 });
 
-test('spec-driven-development saves the capability map and module specs under spec/, not the project root', () => {
-  const skill = fs.readFileSync(path.join(__dirname, '..', 'skills', 'spec-driven-development', 'SKILL.md'), 'utf8');
+test('addy-spec-driven-development saves the capability map and module specs under spec/, not the project root', () => {
+  const skill = fs.readFileSync(path.join(__dirname, '..', 'skills', 'addy-spec-driven-development', 'SKILL.md'), 'utf8');
 
   assert.match(skill, /spec\/capability-map\.md/);
   assert.match(skill, /spec\/SPEC-identity\.md/);

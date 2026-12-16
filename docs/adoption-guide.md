@@ -36,11 +36,11 @@ A new project is the best-case scenario: there's no legacy behavior to preserve,
 Run the lifecycle in order for the project's first real feature:
 
 ```
-/spec   →  SPEC.md            (spec-driven-development)
-/plan   →  tasks/plan.md      (planning-and-task-breakdown)
+/spec   →  SPEC.md            (addy-spec-driven-development)
+/plan   →  tasks/plan.md      (addy-planning-and-task-breakdown)
 /build  →  one slice at a time (addy-incremental-implementation + tdd-workflow)
 /review →  before every merge  (addy-code-review-and-quality)
-/ship   →  when going live     (shipping-and-launch)
+/ship   →  when going live     (addy-shipping-and-launch)
 ```
 
 `/build auto` is a good fit for greenfield: you approve the plan once and every task still runs test-driven and commits individually. The spec and plan artifacts (`SPEC.md`, `tasks/`) are living documents, keep them in version control while the work is in flight. If the feature spans more than one session, those files are also the handoff, see [working across sessions](getting-started.md#working-across-sessions).
@@ -49,7 +49,7 @@ Run the lifecycle in order for the project's first real feature:
 
 - **tdd-workflow**, coverage debt is cheapest to avoid at zero.
 - **addy-git-workflow-and-versioning**, atomic commits and ~100-line changes are habits, not retrofits.
-- **security-and-hardening**, auth, input validation, and secrets handling are structural; bolting them on later is a migration project.
+- **addy-security-and-hardening**, auth, input validation, and secrets handling are structural; bolting them on later is a migration project.
 - **addy-documentation-and-adrs**, the first architectural decisions are exactly the ones nobody will remember the _why_ of in two years. An ADR now prevents the brownfield archaeology described in Path B.
 
 ### Add as the project grows
@@ -59,7 +59,7 @@ Run the lifecycle in order for the project's first real feature:
 | First public API or module boundary | `addy-api-and-interface-design`                                    |
 | First UI work                       | `addy-frontend-ui-engineering` (+ `addy-browser-testing-with-devtools`) |
 | First CI pipeline                   | `addy-ci-cd-and-automation`                                        |
-| First production deploy             | `addy-observability-and-instrumentation`, `shipping-and-launch`    |
+| First production deploy             | `addy-observability-and-instrumentation`, `addy-shipping-and-launch`    |
 | Performance requirements appear     | `addy-performance-optimization`                                    |
 
 ### Greenfield anti-patterns
@@ -97,7 +97,7 @@ Goal: two-speed adoption, legacy code stays under the Phase 1–2 regime; **new 
 
 - New feature in the old codebase? `/spec → /plan → /build → /review`. The spec's boundaries section is where you declare what legacy surface the feature may and may not touch.
 - **`addy-api-and-interface-design` at the seams.** When new code must talk to old code, design the boundary contract-first. Hyrum's Law is not theoretical in a years-old codebase, someone depends on every observable behavior, including the bugs.
-- **`security-and-hardening` as an audit, then a gate.** Run it once across the existing attack surface (auth, input handling, dependencies, the dependency audit alone usually pays for the exercise), file what you find, then enforce it on new changes.
+- **`addy-security-and-hardening` as an audit, then a gate.** Run it once across the existing attack surface (auth, input handling, dependencies, the dependency audit alone usually pays for the exercise), file what you find, then enforce it on new changes.
 
 ### Phase 4 | Pay down, deprecate, observe
 

@@ -234,7 +234,7 @@ test('counts errors from SKILL.md and its reference files together', () => {
 test('fails when a link points at a checklist that no longer exists', () => {
   const root = makeSandbox();
   writeFile(root, 'references/definition-of-done.md', '# Definition of Done\n');
-  writeFile(root, 'skills/shipping-and-launch/SKILL.md', 'See `../../references/renamed.md`.\n');
+  writeFile(root, 'skills/addy-shipping-and-launch/SKILL.md', 'See `../../references/renamed.md`.\n');
 
   const result = run(root);
 
@@ -250,7 +250,7 @@ test('ignores paths that are not references/ links', () => {
   writeFile(root, 'references/definition-of-done.md', '# Definition of Done\n');
   writeFile(
     root,
-    'skills/planning-and-task-breakdown/SKILL.md',
+    'skills/addy-planning-and-task-breakdown/SKILL.md',
     [
       'Save the task list to `tasks/todo.md` and the plan to `tasks/plan.md`.',
       'Record findings in `PERF.md` or `docs/ideas/[idea-name].md`.',
@@ -259,7 +259,7 @@ test('ignores paths that are not references/ links', () => {
       '',
     ].join('\n')
   );
-  copyShared(root, 'planning-and-task-breakdown', 'definition-of-done.md');
+  copyShared(root, 'addy-planning-and-task-breakdown', 'definition-of-done.md');
 
   const result = run(root);
 

@@ -22,7 +22,7 @@
     "negative": [
       {
         "prompt": "Deploy this to production now",
-        "owner": "shipping-and-launch"
+        "owner": "addy-shipping-and-launch"
       },
       {
         "prompt": "Write a failing test for the bug before fixing it",

@@ -1,5 +1,5 @@
 {
-  "skill_name": "spec-driven-development",
+  "skill_name": "addy-spec-driven-development",
   "trigger": {
     "positive": [
       {
@@ -42,7 +42,7 @@
       },
       {
         "prompt": "Break the approved spec into ordered implementation tasks",
-        "owner": "planning-and-task-breakdown"
+        "owner": "addy-planning-and-task-breakdown"
       }
     ]
   },

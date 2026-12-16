@@ -34,7 +34,7 @@
       },
       {
         "prompt": "Harden the login endpoint against brute force attacks",
-        "owner": "security-and-hardening"
+        "owner": "addy-security-and-hardening"
       }
     ]
   },

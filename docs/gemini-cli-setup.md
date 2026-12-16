@@ -73,9 +73,9 @@ Add these as persistent context for every session:
 Install these as skills so they activate only when relevant:
 
 - `tdd-workflow` — Activates when implementing logic or fixing bugs
-- `spec-driven-development` — Activates when starting a new project or feature
+- `addy-spec-driven-development` — Activates when starting a new project or feature
 - `addy-frontend-ui-engineering` — Activates when building UI
-- `security-and-hardening` — Activates during security reviews
+- `addy-security-and-hardening` — Activates during security reviews
 - `addy-performance-optimization` — Activates during performance work
 
 ## Advanced Configuration

@@ -20,7 +20,7 @@ Code you can't observe is code you can't operate. Observability is the ability t
 **NOT for:**
 - Diagnosing a failure happening right now — use the `addy-debugging-and-error-recovery` skill (observability is what makes that skill fast next time)
 - Profiling and optimizing measured slowness — use the `addy-performance-optimization` skill
-- Launch-day monitoring checklists and rollback triggers — see the `shipping-and-launch` skill; this skill covers the instrumentation that feeds them
+- Launch-day monitoring checklists and rollback triggers — see the `addy-shipping-and-launch` skill; this skill covers the instrumentation that feeds them
 
 ## Process
 
@@ -103,7 +103,7 @@ export const runLog = (entryPoint: 'scheduler' | 'replay_endpoint' | 'cli', runI
 
 Both fields have to cross the same boundaries as the correlation ID — queue metadata, HTTP headers — or a worker re-derives the entry point and guesses. A field that merely correlates with an entry point is a hint, not an attribution: anything that can invoke the job can reproduce it.
 
-**Never log secrets, tokens, passwords, or full PII.** This is a hard rule from the `security-and-hardening` skill — telemetry pipelines are a classic data-leak path. Allowlist fields; don't log whole request bodies.
+**Never log secrets, tokens, passwords, or full PII.** This is a hard rule from the `addy-security-and-hardening` skill — telemetry pipelines are a classic data-leak path. Allowlist fields; don't log whole request bodies.
 
 ### 4. Metrics
 

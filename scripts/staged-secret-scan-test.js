@@ -4,7 +4,7 @@
 
 // Contract test for the staged-secret scans documented in
 // references/security-checklist.md,
-// skills/security-and-hardening/references/hardening-patterns.md, and
+// skills/addy-security-and-hardening/references/hardening-patterns.md, and
 // skills/addy-git-workflow-and-versioning/SKILL.md (issue #717). The earlier form
 // piped the staged diff through a printing grep, so a staged credential's raw
 // value was echoed into terminal output and any agent tool log. Each
@@ -22,7 +22,7 @@ const { after, test } = require('node:test');
 const ROOT = path.join(__dirname, '..');
 const DOCS = [
   'references/security-checklist.md',
-  'skills/security-and-hardening/references/hardening-patterns.md',
+  'skills/addy-security-and-hardening/references/hardening-patterns.md',
   'skills/addy-git-workflow-and-versioning/SKILL.md',
 ];
 const SENTINEL = 'FAKE_SENTINEL_FOR_TEST_ONLY_4b8d2f1a';

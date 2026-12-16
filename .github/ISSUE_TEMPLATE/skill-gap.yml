@@ -33,11 +33,11 @@ body:
         - addy-interview-me
         - addy-observability-and-instrumentation
         - addy-performance-optimization
-        - planning-and-task-breakdown
-        - security-and-hardening
-        - shipping-and-launch
-        - source-driven-development
-        - spec-driven-development
+        - addy-planning-and-task-breakdown
+        - addy-security-and-hardening
+        - addy-shipping-and-launch
+        - addy-source-driven-development
+        - addy-spec-driven-development
         - tdd-workflow
         - using-agent-skills
         - other / not sure

@@ -17,7 +17,7 @@ In an interactive terminal this shows a multi-select so you can choose which of 
 **Install a specific skill:**
 
 ```bash
-cmd skills add sieener/agent-skills -s spec-driven-development
+cmd skills add sieener/agent-skills -s addy-spec-driven-development
 ```
 
 **User scope** (installs into `~/.commandcode/skills/`, available in every project):
@@ -38,8 +38,8 @@ cmd skills add sieener/agent-skills --force         # overwrite / update if alre
 
 ```bash
 cmd skills list                       # list installed skills (project + user + bundled)
-cmd skills remove spec-driven-development           # remove a project-scoped skill
-cmd skills remove spec-driven-development --global  # remove a user-scoped skill
+cmd skills remove addy-spec-driven-development           # remove a project-scoped skill
+cmd skills remove addy-spec-driven-development --global  # remove a user-scoped skill
 ```
 
 `--force` on `add` re-fetches and overwrites an existing skill, which is how you update to the latest version.
@@ -49,7 +49,7 @@ cmd skills remove spec-driven-development --global  # remove a user-scoped skill
 Installed skills are discovered automatically and appear in the TUI slash menu, tagged `[skill]`:
 
 ```
-/spec-driven-development   [skill] Write a spec before writing code…
+/addy-spec-driven-development   [skill] Write a spec before writing code…
 ```
 
 Type `/` to browse, or start typing a skill name to filter. Use `/skills` to enable/disable skills.

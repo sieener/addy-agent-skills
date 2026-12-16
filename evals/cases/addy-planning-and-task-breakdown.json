@@ -1,5 +1,5 @@
 {
-  "skill_name": "planning-and-task-breakdown",
+  "skill_name": "addy-planning-and-task-breakdown",
   "trigger": {
     "positive": [
       {
@@ -22,7 +22,7 @@
       },
       {
         "prompt": "Encode the output so it is safe against XSS",
-        "owner": "security-and-hardening"
+        "owner": "addy-security-and-hardening"
       }
     ]
   },

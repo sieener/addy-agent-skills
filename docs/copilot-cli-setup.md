@@ -48,7 +48,7 @@ For manifest precedence and the per-component path defaults, see the [CLI plugin
 
 Name the skill you want, or describe the task and let the agent route to it:
 
-> Use the spec-driven-development skill to write a spec for [the feature].
+> Use the addy-spec-driven-development skill to write a spec for [the feature].
 
 > Use the tdd-workflow skill: write a failing test for this bug first, then fix it.
 

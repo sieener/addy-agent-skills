@@ -1,5 +1,5 @@
 {
-  "skill_name": "source-driven-development",
+  "skill_name": "addy-source-driven-development",
   "trigger": {
     "positive": [
       {
@@ -22,7 +22,7 @@
       },
       {
         "prompt": "Break the spec into ordered tasks",
-        "owner": "planning-and-task-breakdown"
+        "owner": "addy-planning-and-task-breakdown"
       }
     ]
   },

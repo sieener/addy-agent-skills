@@ -154,14 +154,14 @@ Explicit user phrases (“follow TDD”, “use addy-code-review-and-quality”)
 
 | You are… | Skill |
 |----------|--------|
-| Clarifying requirements | `addy-interview-me`, `addy-idea-refine`, `spec-driven-development` |
-| Planning tasks | `planning-and-task-breakdown` |
+| Clarifying requirements | `addy-interview-me`, `addy-idea-refine`, `addy-spec-driven-development` |
+| Planning tasks | `addy-planning-and-task-breakdown` |
 | Implementing | `addy-incremental-implementation`, `addy-frontend-ui-engineering`, `addy-api-and-interface-design` |
 | Testing | `tdd-workflow`, `addy-browser-testing-with-devtools` |
 | Debugging | `addy-debugging-and-error-recovery` |
 | Reviewing | `addy-code-review-and-quality`, `addy-code-simplification` |
-| Security / performance | `security-and-hardening`, `addy-performance-optimization` |
-| Git / CI / ship | `addy-git-workflow-and-versioning`, `addy-ci-cd-and-automation`, `shipping-and-launch` |
+| Security / performance | `addy-security-and-hardening`, `addy-performance-optimization` |
+| Git / CI / ship | `addy-git-workflow-and-versioning`, `addy-ci-cd-and-automation`, `addy-shipping-and-launch` |
 
 Full tree: `skills/using-agent-skills/SKILL.md` in the repo.
 
