@@ -35,7 +35,8 @@ description: Guides agents through [task/workflow]. Use when [specific trigger c
 
 Published names are compatibility identifiers. In particular,
 `browser-testing-with-devtools` is the stable upstream name because other
-skills refer to it directly. A downstream catalog may rename it, but that
+skills refer to it directly. This fork publishes it as
+`addy-browser-testing-with-devtools`; a downstream catalog may rename it, but that
 catalog owns the alias or migration mapping; downstream-only aliases are not
 maintained in this repository.
 
@@ -183,7 +184,7 @@ Reference other skills by name:
 
 ```markdown
 Follow the `tdd-workflow` skill for writing tests.
-If the build breaks, use the `debugging-and-error-recovery` skill.
+If the build breaks, use the `addy-debugging-and-error-recovery` skill.
 ```
 
 Don't duplicate content between skills — reference and link instead.

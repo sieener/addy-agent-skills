@@ -15,14 +15,14 @@ body:
       label: Affected skill
       description: Which skill did not work as expected?
       options:
-        - accessibility-engineering
-        - api-and-interface-design
-        - browser-testing-with-devtools
-        - ci-cd-and-automation
-        - code-review-and-quality
-        - code-simplification
-        - context-engineering
-        - debugging-and-error-recovery
+        - addy-accessibility-engineering
+        - addy-api-and-interface-design
+        - addy-browser-testing-with-devtools
+        - addy-ci-cd-and-automation
+        - addy-code-review-and-quality
+        - addy-code-simplification
+        - addy-context-engineering
+        - addy-debugging-and-error-recovery
         - deprecation-and-migration
         - documentation-and-adrs
         - doubt-driven-development

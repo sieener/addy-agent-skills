@@ -18,7 +18,7 @@
     "negative": [
       {
         "prompt": "Fix the flaky test in CI",
-        "owner": "ci-cd-and-automation"
+        "owner": "addy-ci-cd-and-automation"
       },
       {
         "prompt": "Break the spec into ordered tasks",

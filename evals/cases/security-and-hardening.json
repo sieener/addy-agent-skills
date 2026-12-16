@@ -30,7 +30,7 @@
     "negative": [
       {
         "prompt": "Rename these variables for clarity",
-        "owner": "code-simplification"
+        "owner": "addy-code-simplification"
       },
       {
         "prompt": "Set up the release tagging workflow",

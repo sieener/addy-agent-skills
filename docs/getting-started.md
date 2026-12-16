@@ -68,7 +68,7 @@ Load three essential skills into your rules file:
 
 1. **spec-driven-development** — For defining what to build
 2. **tdd-workflow** — For proving it works
-3. **code-review-and-quality** — For verifying quality before merge
+3. **addy-code-review-and-quality** — For verifying quality before merge
 
 These three cover the most critical quality gaps in AI-assisted development.
 
@@ -79,7 +79,7 @@ For comprehensive coverage, load skills by phase:
 ```
 Starting a project:  spec-driven-development → planning-and-task-breakdown
 During development:  incremental-implementation + tdd-workflow
-Before merge:        code-review-and-quality + security-and-hardening
+Before merge:        addy-code-review-and-quality + security-and-hardening
 Before deploy:       shipping-and-launch
 ```
 
@@ -88,8 +88,8 @@ Before deploy:       shipping-and-launch
 Don't load all skills at once — it wastes context. Load skills relevant to the current task:
 
 - Working on UI? Load `frontend-ui-engineering`
-- Debugging? Load `debugging-and-error-recovery`
-- Setting up CI? Load `ci-cd-and-automation`
+- Debugging? Load `addy-debugging-and-error-recovery`
+- Setting up CI? Load `addy-ci-cd-and-automation`
 
 ## Skill Anatomy
 
@@ -129,16 +129,16 @@ The `.claude/commands/` directory contains slash commands for Claude Code:
 | Command | Skill Invoked |
 |---------|---------------|
 | `/spec` | spec-driven-development |
-| `/constraints` | constraint-driven-development |
+| `/constraints` | addy-constraint-driven-development |
 | `/plan` | planning-and-task-breakdown |
 | `/build` | incremental-implementation + tdd-workflow |
 | `/build auto` | planning-and-task-breakdown → incremental-implementation + tdd-workflow (whole plan, one approval) |
 | `/test` | tdd-workflow |
-| `/review` | code-review-and-quality |
-| `/code-simplify` | code-simplification |
+| `/review` | addy-code-review-and-quality |
+| `/code-simplify` | addy-code-simplification |
 | `/ship` | shipping-and-launch |
 | `/webperf` | web-performance-auditor (specialist agent, web apps only) |
-| `/a11y` | accessibility-engineering + accessibility-auditor (specialist audit, interfaces only) |
+| `/a11y` | addy-accessibility-engineering + accessibility-auditor (specialist audit, interfaces only) |
 
 > **Note:** When installed as a Claude Code plugin you may see a warning like
 > _"Default commands/ folder is ignored because the manifest sets 'commands'"_.
@@ -185,7 +185,7 @@ The same artifacts are the handoff between sessions. For a small task, run the w
 
 `/build auto` can run the whole approved plan in one session. It does not require or perform a fresh process per task. Its per-task status updates, verification results, and commits make each completed task a restartable boundary, so a capable external harness may exit and resume there without depending on chat history.
 
-A shell-level "Ralph loop" is harness behavior, not a separate skill workflow. If you use one, restart only after the current task has reached a recorded boundary; on re-entry, read the durable artifacts and repository state before selecting the next pending task. A process exit is not evidence that a task passed, and a restart must not bypass an approval gate. See the `context-engineering` skill's **Restartable Session Boundaries** section for the handoff checklist.
+A shell-level "Ralph loop" is harness behavior, not a separate skill workflow. If you use one, restart only after the current task has reached a recorded boundary; on re-entry, read the durable artifacts and repository state before selecting the next pending task. A process exit is not evidence that a task passed, and a restart must not bypass an approval gate. See the `addy-context-engineering` skill's **Restartable Session Boundaries** section for the handoff checklist.
 
 This doesn't need the `/spec` and `/plan` wrappers — plain requests work in any agent, including a `npx skills add` install that only has the skills:
 

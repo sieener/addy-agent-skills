@@ -13,11 +13,11 @@ This guide covers Copilot in VS Code. For the standalone `copilot` command-line 
 Copilot supports creating agent skills using a `.github/skills`, `.claude/skills`, or `.agents/skills` directory in your repository.
 
 ```bash
-mkdir -p .github/skills/tdd-workflow .github/skills/code-review-and-quality
+mkdir -p .github/skills/tdd-workflow .github/skills/addy-code-review-and-quality
 
 # Create files for essential skills
 cat /path/to/agent-skills/skills/tdd-workflow/SKILL.md > .github/skills/tdd-workflow/SKILL.md
-cat /path/to/agent-skills/skills/code-review-and-quality/SKILL.md > .github/skills/code-review-and-quality/SKILL.md
+cat /path/to/agent-skills/skills/addy-code-review-and-quality/SKILL.md > .github/skills/addy-code-review-and-quality/SKILL.md
 ```
 
 Whichever of these two routes you use, the result is one `SKILL.md` per skill directory under one of those three project paths. An installer run with a global/user flag writes somewhere else instead — check its output for the path it used. Run `/skills` in Copilot Chat to open the **Configure Skills** menu and confirm what got discovered.
@@ -97,8 +97,8 @@ Skills are user-invocable by default, so once they're discovered the whole lifec
 | Plan | `/planning-and-task-breakdown` | Produces `tasks/plan.md` and `tasks/todo.md` |
 | Build | `/incremental-implementation` | Pair with `/tdd-workflow`; one slice at a time |
 | Verify | `/tdd-workflow` | Red-green-refactor, Prove-It for bugs |
-| Review | `/code-review-and-quality` | Five-axis review |
-| Audit accessibility | `/accessibility-engineering` | WCAG 2.2 AA audit; the repository's short command wrapper is `/a11y` |
+| Review | `/addy-code-review-and-quality` | Five-axis review |
+| Audit accessibility | `/addy-accessibility-engineering` | WCAG 2.2 AA audit; the repository's short command wrapper is `/a11y` |
 | Ship | `/shipping-and-launch` | Launch readiness |
 
 Type `/` to browse what's actually loaded in this workspace.
@@ -107,7 +107,7 @@ Natural language is the fallback, and works in any Copilot surface whether or no
 
 > Use the spec-driven-development skill to write a spec for [the feature].
 
-> Use the code-review-and-quality skill to review my staged changes.
+> Use the addy-code-review-and-quality skill to review my staged changes.
 
 ### Optional: short `/spec`-style aliases
 

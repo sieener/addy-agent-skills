@@ -37,7 +37,7 @@
       },
       {
         "prompt": "This test started failing right after this change, here is the diff, what broke?",
-        "owner": "debugging-and-error-recovery"
+        "owner": "addy-debugging-and-error-recovery"
       }
     ]
   },

@@ -22,7 +22,7 @@ Docs: [Rules](https://cursor.com/docs/rules) · [Skills](https://cursor.com/docs
 ### Rules vs skills
 
 - **Rules** — concise, stable (“use conventional commits”, “type-annotate public Python APIs”). Prefer one concern per file; avoid large pasted guides.
-- **Skills** — step-by-step processes from this repo (`tdd-workflow`, `code-review-and-quality`, etc.). **Do not** copy entire `SKILL.md` bodies into rules; that duplicates `.cursor/skills/` and wastes context.
+- **Skills** — step-by-step processes from this repo (`tdd-workflow`, `addy-code-review-and-quality`, etc.). **Do not** copy entire `SKILL.md` bodies into rules; that duplicates `.cursor/skills/` and wastes context.
 
 ### Legacy (avoid for new setups)
 
@@ -44,7 +44,7 @@ your-project/
 │   └── skills/                   # What Cursor Agent loads
 │       ├── using-agent-skills/
 │       ├── tdd-workflow/
-│       ├── code-review-and-quality/
+│       ├── addy-code-review-and-quality/
 │       └── …                     # Synced from agent-skills + your own skills
 └── agent-skills/                 # Optional: git submodule or vendor clone
     └── skills/                   # Upstream source only
@@ -146,9 +146,9 @@ Project skills in `.cursor/skills/` take precedence for **this** repo’s workfl
 1. **Discover** — `using-agent-skills` maps task phase → skill name.
 2. **Read** — full process in `.cursor/skills/<name>/SKILL.md`.
 3. **Deep dive** — `reference.md`, `references/*.md`, or linked checklists when the skill says so.
-4. **Combine** — e.g. `incremental-implementation` + `api-and-interface-design` for an API slice.
+4. **Combine** — e.g. `incremental-implementation` + `addy-api-and-interface-design` for an API slice.
 
-Explicit user phrases (“follow TDD”, “use code-review-and-quality”) still help if the agent drifts.
+Explicit user phrases (“follow TDD”, “use addy-code-review-and-quality”) still help if the agent drifts.
 
 ### Phase → skill (quick map)
 
@@ -156,12 +156,12 @@ Explicit user phrases (“follow TDD”, “use code-review-and-quality”) stil
 |----------|--------|
 | Clarifying requirements | `interview-me`, `idea-refine`, `spec-driven-development` |
 | Planning tasks | `planning-and-task-breakdown` |
-| Implementing | `incremental-implementation`, `frontend-ui-engineering`, `api-and-interface-design` |
-| Testing | `tdd-workflow`, `browser-testing-with-devtools` |
-| Debugging | `debugging-and-error-recovery` |
-| Reviewing | `code-review-and-quality`, `code-simplification` |
+| Implementing | `incremental-implementation`, `frontend-ui-engineering`, `addy-api-and-interface-design` |
+| Testing | `tdd-workflow`, `addy-browser-testing-with-devtools` |
+| Debugging | `addy-debugging-and-error-recovery` |
+| Reviewing | `addy-code-review-and-quality`, `addy-code-simplification` |
 | Security / performance | `security-and-hardening`, `performance-optimization` |
-| Git / CI / ship | `git-workflow-and-versioning`, `ci-cd-and-automation`, `shipping-and-launch` |
+| Git / CI / ship | `git-workflow-and-versioning`, `addy-ci-cd-and-automation`, `shipping-and-launch` |
 
 Full tree: `skills/using-agent-skills/SKILL.md` in the repo.
 
@@ -192,7 +192,7 @@ Full tree: `skills/using-agent-skills/SKILL.md` in the repo.
 
 Files under `agent-skills/agents/` (e.g. code reviewer persona) are **not** loaded automatically by Cursor. Options:
 
-- Reference the skill equivalent (`code-review-and-quality`).
+- Reference the skill equivalent (`addy-code-review-and-quality`).
 - Paste agent markdown into the chat for one review.
 - Extract a **short** checklist into a `.mdc` rule.
 

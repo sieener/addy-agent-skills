@@ -38,11 +38,11 @@
       },
       {
         "prompt": "Design the public interface for the billing module",
-        "owner": "api-and-interface-design"
+        "owner": "addy-api-and-interface-design"
       },
       {
         "prompt": "Simplify this function, it works but it is hard to read.",
-        "owner": "code-simplification"
+        "owner": "addy-code-simplification"
       }
     ]
   },

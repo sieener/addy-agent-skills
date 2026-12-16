@@ -38,7 +38,7 @@
       },
       {
         "prompt": "Simplify this clever one-liner into readable code",
-        "owner": "code-simplification"
+        "owner": "addy-code-simplification"
       },
       {
         "prompt": "Break the approved spec into ordered implementation tasks",

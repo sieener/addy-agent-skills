@@ -1,14 +1,14 @@
 description = "Run an accessibility audit via the accessibility-auditor persona"
 
 prompt = """
-Invoke the accessibility-engineering skill.
+Invoke the addy-accessibility-engineering skill.
 
 `/a11y` runs a dedicated accessibility audit. It checks keyboard navigation, screen reader support, color contrast, form labeling, and structural WCAG 2.2 AA compliance.
 
 ## Determine the mode
 
 **Deep mode** — activate when any of these is available:
-- An axe-core or pa11y JSON report file (generate a combined report using the audit-script path instructions in the loaded `accessibility-engineering` skill)
+- An axe-core or pa11y JSON report file (generate a combined report using the audit-script path instructions in the loaded `addy-accessibility-engineering` skill)
 - A live URL — the agent can instruct the user to run the audit script above
 - Chrome DevTools MCP (for live DOM inspection, contrast checking, and rendering analysis)
 

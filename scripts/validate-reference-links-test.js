@@ -273,7 +273,7 @@ test('reports every unresolvable link, not just the first per skill', () => {
   writeFile(root, 'references/performance-checklist.md', '# Performance\n');
   writeFile(
     root,
-    'skills/code-review-and-quality/SKILL.md',
+    'skills/addy-code-review-and-quality/SKILL.md',
     ['See `references/security-checklist.md`.', 'And `references/performance-checklist.md`.', ''].join('\n')
   );
 

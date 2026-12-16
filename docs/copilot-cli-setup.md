@@ -52,7 +52,7 @@ Name the skill you want, or describe the task and let the agent route to it:
 
 > Use the tdd-workflow skill: write a failing test for this bug first, then fix it.
 
-> Use the code-review-and-quality skill to review my staged changes.
+> Use the addy-code-review-and-quality skill to review my staged changes.
 
 ## Troubleshooting
 

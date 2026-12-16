@@ -123,7 +123,7 @@ One point worth internalizing rather than looking up: when writing trigger promp
 - [ ] New skill → eval case file present with the minimum trigger/behavioral counts
 - [ ] New skill → gap justified in the PR description; catalog and open PRs checked
 - [ ] No duplicated content; cross-references used instead
-- [ ] Change is small and focused (the repo's own `code-review-and-quality` change-sizing guidance applies to contributions here too)
+- [ ] Change is small and focused (the repo's own `addy-code-review-and-quality` change-sizing guidance applies to contributions here too)
 
 ## 6. Suggested reading order
 

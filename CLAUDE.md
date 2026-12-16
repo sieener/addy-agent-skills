@@ -20,10 +20,10 @@ docs/         → Setup guides for different tools
 
 **Define:** interview-me, idea-refine, spec-driven-development
 **Plan:** planning-and-task-breakdown
-**Build:** incremental-implementation, tdd-workflow, context-engineering, source-driven-development, doubt-driven-development, frontend-ui-engineering, api-and-interface-design
-**Verify:** browser-testing-with-devtools, debugging-and-error-recovery
-**Review:** code-review-and-quality, code-simplification, security-and-hardening, performance-optimization, accessibility-engineering
-**Ship:** git-workflow-and-versioning, ci-cd-and-automation, deprecation-and-migration, documentation-and-adrs, observability-and-instrumentation, shipping-and-launch
+**Build:** incremental-implementation, tdd-workflow, addy-context-engineering, source-driven-development, doubt-driven-development, frontend-ui-engineering, addy-api-and-interface-design
+**Verify:** addy-browser-testing-with-devtools, addy-debugging-and-error-recovery
+**Review:** addy-code-review-and-quality, addy-code-simplification, security-and-hardening, performance-optimization, addy-accessibility-engineering
+**Ship:** git-workflow-and-versioning, addy-ci-cd-and-automation, deprecation-and-migration, documentation-and-adrs, observability-and-instrumentation, shipping-and-launch
 
 ## Conventions
 

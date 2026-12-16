@@ -18,7 +18,7 @@
     "negative": [
       {
         "prompt": "Simplify this over-clever component",
-        "owner": "code-simplification"
+        "owner": "addy-code-simplification"
       },
       {
         "prompt": "Draft the PRD for the referral program"

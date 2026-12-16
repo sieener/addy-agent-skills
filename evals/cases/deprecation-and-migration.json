@@ -30,7 +30,7 @@
       },
       {
         "prompt": "Why is this test flaky on CI?",
-        "owner": "ci-cd-and-automation"
+        "owner": "addy-ci-cd-and-automation"
       }
     ]
   },

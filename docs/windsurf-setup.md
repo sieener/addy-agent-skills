@@ -12,7 +12,7 @@ cat /path/to/agent-skills/skills/tdd-workflow/SKILL.md > .windsurfrules
 printf '\n---\n\n' >> .windsurfrules
 cat /path/to/agent-skills/skills/incremental-implementation/SKILL.md >> .windsurfrules
 printf '\n---\n\n' >> .windsurfrules
-cat /path/to/agent-skills/skills/code-review-and-quality/SKILL.md >> .windsurfrules
+cat /path/to/agent-skills/skills/addy-code-review-and-quality/SKILL.md >> .windsurfrules
 ```
 
 ### Global Rules
@@ -38,7 +38,7 @@ Keep `.windsurfrules` focused on 2-3 essential skills to stay within context lim
 
 ---
 
-[Paste code-review-and-quality SKILL.md]
+[Paste addy-code-review-and-quality SKILL.md]
 ```
 
 ## Usage Tips

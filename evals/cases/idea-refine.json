@@ -18,7 +18,7 @@
     "negative": [
       {
         "prompt": "Fix the failing CI pipeline",
-        "owner": "ci-cd-and-automation"
+        "owner": "addy-ci-cd-and-automation"
       },
       {
         "prompt": "Audit the upload endpoint for vulnerabilities",
