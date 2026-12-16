@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
-  "name": "sieener-agent-skills",
+  "name": "sieener-addy-agent-skills",
   "description": "Production-grade engineering skills for AI coding agents — covering the full software development lifecycle from spec to ship.",
   "owner": {
     "name": "Addy Osmani",
@@ -8,11 +8,11 @@
   },
   "plugins": [
     {
-      "name": "agent-skills",
+      "name": "addy-agent-skills",
       "version": "0.6.19-sieener.3",
       "source": "./",
       "description": "Production-grade engineering skills covering every phase of software development: spec, plan, build, verify, review, and ship.",
-      "homepage": "https://github.com/sieener/agent-skills",
+      "homepage": "https://github.com/sieener/addy-agent-skills",
       "license": "MIT",
       "keywords": ["skills", "agents", "engineering", "spec", "tdd", "review", "ship"]
     }

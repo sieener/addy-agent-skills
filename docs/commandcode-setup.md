@@ -9,7 +9,7 @@ The Command Code binary is available as `cmd` (with aliases `cmdc` on Windows an
 **Project scope** (installs into `.commandcode/skills/` at the current git root — the default):
 
 ```bash
-cmd skills add sieener/agent-skills
+cmd skills add sieener/addy-agent-skills
 ```
 
 In an interactive terminal this shows a multi-select so you can choose which of the 26 skills to install. Pipe/non-interactive invocations install all discovered skills.
@@ -17,21 +17,21 @@ In an interactive terminal this shows a multi-select so you can choose which of 
 **Install a specific skill:**
 
 ```bash
-cmd skills add sieener/agent-skills -s addy-spec-driven-development
+cmd skills add sieener/addy-agent-skills -s addy-spec-driven-development
 ```
 
 **User scope** (installs into `~/.commandcode/skills/`, available in every project):
 
 ```bash
-cmd skills add sieener/agent-skills --global
+cmd skills add sieener/addy-agent-skills --global
 ```
 
 **Other supported forms:**
 
 ```bash
-cmd skills add sieener/agent-skills@main            # a specific branch
-cmd skills add sieener/agent-skills/skills/addy-interview-me   # a specific path in the repo
-cmd skills add sieener/agent-skills --force         # overwrite / update if already installed
+cmd skills add sieener/addy-agent-skills@main            # a specific branch
+cmd skills add sieener/addy-agent-skills/skills/addy-interview-me   # a specific path in the repo
+cmd skills add sieener/addy-agent-skills --force         # overwrite / update if already installed
 ```
 
 ## Manage

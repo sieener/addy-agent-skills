@@ -11,23 +11,23 @@ Antigravity CLI has a first-class [plugin system](https://www.agy.dev/docs/plugi
 **Install from the remote repository:**
 
 ```bash
-agy plugin install https://github.com/sieener/agent-skills.git
+agy plugin install https://github.com/sieener/addy-agent-skills.git
 ```
 
 **Install from a local clone:**
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/sieener/agent-skills.git
+   git clone https://github.com/sieener/addy-agent-skills.git
    ```
 2. Install the plugin using `agy`:
    ```bash
    agy plugin install /path/to/agent-skills
    ```
 
-This will validate the plugin and install it into your global Antigravity configuration directory (`~/.gemini/config/plugins/agent-skills/`).
+This will validate the plugin and install it into your global Antigravity configuration directory (`~/.gemini/config/plugins/addy-agent-skills/`).
 
-> **Note:** on current agy releases the plugin lands under `~/.gemini/config/plugins/`, not the legacy `~/.gemini/antigravity-cli/plugins/` path used by older versions. If you don't see the plugin at the legacy path, check `~/.gemini/config/plugins/agent-skills/` first.
+> **Note:** on current agy releases the plugin lands under `~/.gemini/config/plugins/`, not the legacy `~/.gemini/antigravity-cli/plugins/` path used by older versions. If you don't see the plugin at the legacy path, check `~/.gemini/config/plugins/addy-agent-skills/` first.
 
 ### Option 2: Import from Gemini CLI
 
@@ -51,16 +51,16 @@ Use the native plugin skills directly while that importer limitation applies:
 
 | Intended wrapper | Direct Antigravity invocation | Notes |
 |------------------|-------------------------------|-------|
-| `/spec` | `/agent-skills:addy-spec-driven-development` | Writes a structured spec before code |
-| `/constraints` | `/agent-skills:addy-constraint-driven-development` | Defines and enforces the project's quality bar |
-| `/planning` | `/agent-skills:addy-planning-and-task-breakdown` | Antigravity's built-in `/planning` command is a separate plan-mode control |
-| `/build` | `/agent-skills:addy-incremental-implementation` | Also invoke `/agent-skills:addy-tdd-workflow`; wrapper-only `/build auto` orchestration is unavailable |
-| `/test` | `/agent-skills:addy-tdd-workflow` | Runs the red-green-refactor workflow |
-| `/review` | `/agent-skills:addy-code-review-and-quality` | Runs the five-axis review workflow |
-| `/code-simplify` | `/agent-skills:addy-code-simplification` | Simplifies without changing behavior |
-| `/ship` | `/agent-skills:addy-shipping-and-launch` | The wrapper's automatic persona fan-out is unavailable; invoke specialist agents separately |
+| `/spec` | `/addy-agent-skills:addy-spec-driven-development` | Writes a structured spec before code |
+| `/constraints` | `/addy-agent-skills:addy-constraint-driven-development` | Defines and enforces the project's quality bar |
+| `/planning` | `/addy-agent-skills:addy-planning-and-task-breakdown` | Antigravity's built-in `/planning` command is a separate plan-mode control |
+| `/build` | `/addy-agent-skills:addy-incremental-implementation` | Also invoke `/addy-agent-skills:addy-tdd-workflow`; wrapper-only `/build auto` orchestration is unavailable |
+| `/test` | `/addy-agent-skills:addy-tdd-workflow` | Runs the red-green-refactor workflow |
+| `/review` | `/addy-agent-skills:addy-code-review-and-quality` | Runs the five-axis review workflow |
+| `/code-simplify` | `/addy-agent-skills:addy-code-simplification` | Simplifies without changing behavior |
+| `/ship` | `/addy-agent-skills:addy-shipping-and-launch` | The wrapper's automatic persona fan-out is unavailable; invoke specialist agents separately |
 | `/webperf` | Select `web-performance-auditor` from `/agents` | This workflow is a persona, not a skill |
-| `/a11y` | `/agent-skills:addy-accessibility-engineering` | Audits an interface for WCAG 2.2 AA and remediates the violations found |
+| `/a11y` | `/addy-agent-skills:addy-accessibility-engineering` | Audits an interface for WCAG 2.2 AA and remediates the violations found |
 
 Do not add YAML frontmatter to the TOML files as a workaround. Gemini CLI reads the parallel TOML command format with a strict parser, and `---` frontmatter makes those files invalid TOML without changing Antigravity's conversion behavior.
 
@@ -81,7 +81,7 @@ To validate that your local plugin is correctly structured and contains all skil
 agy plugin validate /path/to/agent-skills
 ```
 
-Then start a fresh session and type `/agent-skills:` to inspect the namespaced skill catalog. If the validator reports that commands were converted but `/build` returns `No matches`, use the direct invocations above; reinstalling or adding a TOML `name` field does not resolve the known importer limitation.
+Then start a fresh session and type `/addy-agent-skills:` to inspect the namespaced skill catalog. If the validator reports that commands were converted but `/build` returns `No matches`, use the direct invocations above; reinstalling or adding a TOML `name` field does not resolve the known importer limitation.
 
 ---
 
