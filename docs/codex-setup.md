@@ -11,7 +11,7 @@ codex plugin add addy-agent-skills@sieener-addy-agent-skills
 
 > Requires Codex CLI v0.122 or later. On older releases the command was `codex marketplace add`. See the [Codex CLI docs](https://developers.openai.com/codex/cli).
 
-The first command registers this repository as the `sieener-addy-agent-skills` marketplace. The second command installs and enables the `agent-skills` plugin from that marketplace. Start a new Codex session after installation so the skills are discovered.
+The first command registers this repository as the `sieener-addy-agent-skills` marketplace. The second command installs and enables the `addy-agent-skills` plugin from that marketplace. Start a new Codex session after installation so the skills are discovered.
 
 Local clones work too:
 

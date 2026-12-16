@@ -163,7 +163,7 @@ gemini skills install https://github.com/sieener/addy-agent-skills.git --path sk
 **Install from a local clone:**
 
 ```bash
-gemini skills install ./agent-skills/skills/
+gemini skills install ./addy-agent-skills/skills/
 ```
 
 </details>
