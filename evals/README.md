@@ -70,8 +70,8 @@ Use `--record` to keep a generation for later grading, and `--model` to pin the
 requested executor and grader model:
 
 ```bash
-node scripts/run-evals.js --behavioral documentation-and-adrs --record --model <model>
-node scripts/run-evals.js --regrade <printed-record-path> --rubric evals/cases/documentation-and-adrs.json --model <model>
+node scripts/run-evals.js --behavioral addy-documentation-and-adrs --record --model <model>
+node scripts/run-evals.js --regrade <printed-record-path> --rubric evals/cases/addy-documentation-and-adrs.json --model <model>
 ```
 
 Recording is opt-in. Each eval writes a unique `*.record.json` in `evals/results/`
@@ -152,7 +152,7 @@ One file per skill: `evals/cases/<skill-name>.json`.
       { "prompt": "Write a failing test for this bug before fixing it", "top_k": 3 }
     ],
     "negative": [
-      { "prompt": "Update the architecture diagram in the docs", "owner": "documentation-and-adrs" }
+      { "prompt": "Update the architecture diagram in the docs", "owner": "addy-documentation-and-adrs" }
     ]
   },
   "evals": [

@@ -78,7 +78,7 @@ For comprehensive coverage, load skills by phase:
 
 ```
 Starting a project:  spec-driven-development → planning-and-task-breakdown
-During development:  incremental-implementation + tdd-workflow
+During development:  addy-incremental-implementation + tdd-workflow
 Before merge:        addy-code-review-and-quality + security-and-hardening
 Before deploy:       shipping-and-launch
 ```
@@ -87,7 +87,7 @@ Before deploy:       shipping-and-launch
 
 Don't load all skills at once — it wastes context. Load skills relevant to the current task:
 
-- Working on UI? Load `frontend-ui-engineering`
+- Working on UI? Load `addy-frontend-ui-engineering`
 - Debugging? Load `addy-debugging-and-error-recovery`
 - Setting up CI? Load `addy-ci-cd-and-automation`
 
@@ -131,8 +131,8 @@ The `.claude/commands/` directory contains slash commands for Claude Code:
 | `/spec` | spec-driven-development |
 | `/constraints` | addy-constraint-driven-development |
 | `/plan` | planning-and-task-breakdown |
-| `/build` | incremental-implementation + tdd-workflow |
-| `/build auto` | planning-and-task-breakdown → incremental-implementation + tdd-workflow (whole plan, one approval) |
+| `/build` | addy-incremental-implementation + tdd-workflow |
+| `/build auto` | planning-and-task-breakdown → addy-incremental-implementation + tdd-workflow (whole plan, one approval) |
 | `/test` | tdd-workflow |
 | `/review` | addy-code-review-and-quality |
 | `/code-simplify` | addy-code-simplification |
@@ -153,12 +153,12 @@ The `references/` directory contains supplementary checklists:
 | Reference | Use With |
 |-----------|----------|
 | `testing-patterns.md` | tdd-workflow |
-| `performance-checklist.md` | performance-optimization |
+| `performance-checklist.md` | addy-performance-optimization |
 | `security-checklist.md` | security-and-hardening |
-| `accessibility-checklist.md` | frontend-ui-engineering |
+| `accessibility-checklist.md` | addy-frontend-ui-engineering |
 | `definition-of-done.md` | all skills / every change |
-| `observability-checklist.md` | observability-and-instrumentation |
-| `orchestration-patterns.md` | doubt-driven-development |
+| `observability-checklist.md` | addy-observability-and-instrumentation |
+| `orchestration-patterns.md` | addy-doubt-driven-development |
 
 Load a reference when you need detailed patterns beyond what the skill covers.
 

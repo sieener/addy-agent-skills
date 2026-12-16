@@ -34,7 +34,7 @@
       },
       {
         "prompt": "Set up the release tagging workflow",
-        "owner": "git-workflow-and-versioning"
+        "owner": "addy-git-workflow-and-versioning"
       }
     ]
   },

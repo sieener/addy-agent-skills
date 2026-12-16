@@ -22,11 +22,11 @@
     "negative": [
       {
         "prompt": "Build a modal component that closes on Escape",
-        "owner": "frontend-ui-engineering"
+        "owner": "addy-frontend-ui-engineering"
       },
       {
         "prompt": "Optimize the slow database indexes",
-        "owner": "performance-optimization"
+        "owner": "addy-performance-optimization"
       },
       {
         "prompt": "Set up a CI pipeline that runs the test suite on every push",

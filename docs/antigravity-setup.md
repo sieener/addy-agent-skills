@@ -54,7 +54,7 @@ Use the native plugin skills directly while that importer limitation applies:
 | `/spec` | `/agent-skills:spec-driven-development` | Writes a structured spec before code |
 | `/constraints` | `/agent-skills:addy-constraint-driven-development` | Defines and enforces the project's quality bar |
 | `/planning` | `/agent-skills:planning-and-task-breakdown` | Antigravity's built-in `/planning` command is a separate plan-mode control |
-| `/build` | `/agent-skills:incremental-implementation` | Also invoke `/agent-skills:tdd-workflow`; wrapper-only `/build auto` orchestration is unavailable |
+| `/build` | `/agent-skills:addy-incremental-implementation` | Also invoke `/agent-skills:tdd-workflow`; wrapper-only `/build auto` orchestration is unavailable |
 | `/test` | `/agent-skills:tdd-workflow` | Runs the red-green-refactor workflow |
 | `/review` | `/agent-skills:addy-code-review-and-quality` | Runs the five-axis review workflow |
 | `/code-simplify` | `/agent-skills:addy-code-simplification` | Simplifies without changing behavior |
@@ -92,7 +92,7 @@ Antigravity CLI automatically discovers the `SKILL.md` files located in the `ski
 
 For example, when you ask the agent to:
 - **Design a new system** &rarr; It will suggest/activate `spec-driven-development`.
-- **Implement a feature** &rarr; It will activate `incremental-implementation` and `tdd-workflow`.
+- **Implement a feature** &rarr; It will activate `addy-incremental-implementation` and `tdd-workflow`.
 - **Fix a bug** &rarr; It will activate `addy-debugging-and-error-recovery`.
 
 ### 2. Specialized Agent Personas

@@ -26,7 +26,7 @@
     "negative": [
       {
         "prompt": "Update the architecture diagram in the docs",
-        "owner": "documentation-and-adrs"
+        "owner": "addy-documentation-and-adrs"
       },
       {
         "prompt": "Which skill should handle this request?",

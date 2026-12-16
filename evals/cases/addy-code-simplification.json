@@ -26,7 +26,7 @@
     "negative": [
       {
         "prompt": "Add a feature flag system to the app",
-        "owner": "incremental-implementation"
+        "owner": "addy-incremental-implementation"
       },
       {
         "prompt": "Diagnose why the build broke overnight",

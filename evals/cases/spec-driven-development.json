@@ -34,7 +34,7 @@
     "negative": [
       {
         "prompt": "Trace this request across our services",
-        "owner": "observability-and-instrumentation"
+        "owner": "addy-observability-and-instrumentation"
       },
       {
         "prompt": "Simplify this clever one-liner into readable code",

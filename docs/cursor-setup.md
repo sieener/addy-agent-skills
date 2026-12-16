@@ -146,7 +146,7 @@ Project skills in `.cursor/skills/` take precedence for **this** repo’s workfl
 1. **Discover** — `using-agent-skills` maps task phase → skill name.
 2. **Read** — full process in `.cursor/skills/<name>/SKILL.md`.
 3. **Deep dive** — `reference.md`, `references/*.md`, or linked checklists when the skill says so.
-4. **Combine** — e.g. `incremental-implementation` + `addy-api-and-interface-design` for an API slice.
+4. **Combine** — e.g. `addy-incremental-implementation` + `addy-api-and-interface-design` for an API slice.
 
 Explicit user phrases (“follow TDD”, “use addy-code-review-and-quality”) still help if the agent drifts.
 
@@ -154,14 +154,14 @@ Explicit user phrases (“follow TDD”, “use addy-code-review-and-quality”)
 
 | You are… | Skill |
 |----------|--------|
-| Clarifying requirements | `interview-me`, `idea-refine`, `spec-driven-development` |
+| Clarifying requirements | `addy-interview-me`, `addy-idea-refine`, `spec-driven-development` |
 | Planning tasks | `planning-and-task-breakdown` |
-| Implementing | `incremental-implementation`, `frontend-ui-engineering`, `addy-api-and-interface-design` |
+| Implementing | `addy-incremental-implementation`, `addy-frontend-ui-engineering`, `addy-api-and-interface-design` |
 | Testing | `tdd-workflow`, `addy-browser-testing-with-devtools` |
 | Debugging | `addy-debugging-and-error-recovery` |
 | Reviewing | `addy-code-review-and-quality`, `addy-code-simplification` |
-| Security / performance | `security-and-hardening`, `performance-optimization` |
-| Git / CI / ship | `git-workflow-and-versioning`, `addy-ci-cd-and-automation`, `shipping-and-launch` |
+| Security / performance | `security-and-hardening`, `addy-performance-optimization` |
+| Git / CI / ship | `addy-git-workflow-and-versioning`, `addy-ci-cd-and-automation`, `shipping-and-launch` |
 
 Full tree: `skills/using-agent-skills/SKILL.md` in the repo.
 

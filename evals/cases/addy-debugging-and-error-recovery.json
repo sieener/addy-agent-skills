@@ -26,7 +26,7 @@
     "negative": [
       {
         "prompt": "Write the API documentation for the orders service",
-        "owner": "documentation-and-adrs"
+        "owner": "addy-documentation-and-adrs"
       },
       {
         "prompt": "Simplify this working function for readability",

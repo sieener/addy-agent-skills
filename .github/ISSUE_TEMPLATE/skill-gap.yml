@@ -23,16 +23,16 @@ body:
         - addy-code-simplification
         - addy-context-engineering
         - addy-debugging-and-error-recovery
-        - deprecation-and-migration
-        - documentation-and-adrs
-        - doubt-driven-development
-        - frontend-ui-engineering
-        - git-workflow-and-versioning
-        - idea-refine
-        - incremental-implementation
-        - interview-me
-        - observability-and-instrumentation
-        - performance-optimization
+        - addy-deprecation-and-migration
+        - addy-documentation-and-adrs
+        - addy-doubt-driven-development
+        - addy-frontend-ui-engineering
+        - addy-git-workflow-and-versioning
+        - addy-idea-refine
+        - addy-incremental-implementation
+        - addy-interview-me
+        - addy-observability-and-instrumentation
+        - addy-performance-optimization
         - planning-and-task-breakdown
         - security-and-hardening
         - shipping-and-launch

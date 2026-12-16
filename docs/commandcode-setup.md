@@ -30,7 +30,7 @@ cmd skills add sieener/agent-skills --global
 
 ```bash
 cmd skills add sieener/agent-skills@main            # a specific branch
-cmd skills add sieener/agent-skills/skills/interview-me   # a specific path in the repo
+cmd skills add sieener/agent-skills/skills/addy-interview-me   # a specific path in the repo
 cmd skills add sieener/agent-skills --force         # overwrite / update if already installed
 ```
 

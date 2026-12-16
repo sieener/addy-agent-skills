@@ -41,7 +41,7 @@ For skills you want always loaded as persistent project context (rather than on-
 
 ```bash
 # Create GEMINI.md with core skills as persistent context
-cat /path/to/agent-skills/skills/incremental-implementation/SKILL.md > GEMINI.md
+cat /path/to/agent-skills/skills/addy-incremental-implementation/SKILL.md > GEMINI.md
 echo -e "\n---\n" >> GEMINI.md
 cat /path/to/agent-skills/skills/addy-code-review-and-quality/SKILL.md >> GEMINI.md
 ```
@@ -52,7 +52,7 @@ You can also modularize by importing from separate files:
 # Project Instructions
 
 @skills/tdd-workflow/SKILL.md
-@skills/incremental-implementation/SKILL.md
+@skills/addy-incremental-implementation/SKILL.md
 ```
 
 Use `/memory show` to verify loaded context, and `/memory reload` to refresh after changes.
@@ -65,7 +65,7 @@ Use `/memory show` to verify loaded context, and `/memory reload` to refresh aft
 
 Add these as persistent context for every session:
 
-- `incremental-implementation` — Build in small verifiable slices
+- `addy-incremental-implementation` — Build in small verifiable slices
 - `addy-code-review-and-quality` — Five-axis review
 
 ### On-Demand (Skills)
@@ -74,9 +74,9 @@ Install these as skills so they activate only when relevant:
 
 - `tdd-workflow` — Activates when implementing logic or fixing bugs
 - `spec-driven-development` — Activates when starting a new project or feature
-- `frontend-ui-engineering` — Activates when building UI
+- `addy-frontend-ui-engineering` — Activates when building UI
 - `security-and-hardening` — Activates during security reviews
-- `performance-optimization` — Activates during performance work
+- `addy-performance-optimization` — Activates during performance work
 
 ## Advanced Configuration
 
@@ -85,7 +85,7 @@ Install these as skills so they activate only when relevant:
 Many skills in this pack leverage [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) tools to interact with the environment. For example:
 
 - `addy-browser-testing-with-devtools` uses the `chrome-devtools` MCP extension.
-- `performance-optimization` can benefit from performance-related MCP tools.
+- `addy-performance-optimization` can benefit from performance-related MCP tools.
 
 To enable these, configure the relevant MCP servers under `mcpServers` in your Gemini CLI settings (`~/.gemini/settings.json`, or `.gemini/settings.json` in a project).
 

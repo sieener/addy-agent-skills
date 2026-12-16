@@ -3,7 +3,7 @@ description: Implement tasks incrementally — build, test, verify, commit. Add 
 disable-model-invocation: true
 ---
 
-Invoke the incremental-implementation skill alongside tdd-workflow.
+Invoke the addy-incremental-implementation skill alongside tdd-workflow.
 
 ## Modes
 
@@ -37,7 +37,7 @@ Use this once a spec exists and you want to collapse plan + build into one run. 
 6. **Stop and ask the user** (do not push through) when:
    - a test can't be made to pass or the build breaks without an obvious fix → follow addy-debugging-and-error-recovery
    - the spec is ambiguous, or a task needs a decision the spec doesn't cover
-   - a task is high-risk or irreversible — auth/permission changes, destructive data migrations, payments, deletions, deploys, anything touching secrets, **or anything you can't undo with `git revert`** → follow doubt-driven-development and get explicit sign-off before continuing
+   - a task is high-risk or irreversible — auth/permission changes, destructive data migrations, payments, deletions, deploys, anything touching secrets, **or anything you can't undo with `git revert`** → follow addy-doubt-driven-development and get explicit sign-off before continuing
 
    After the user resolves a blocker, they re-invoke `/build auto` — it resumes from the next pending task.
 7. **Summarize at the end:** tasks completed, tests added, commits made, and anything skipped, flagged, or left for the user.

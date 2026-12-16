@@ -59,12 +59,12 @@ mkdir -p .opencode/skills
 cp -r /path/to/agent-skills/skills/<skill-name> .opencode/skills/
 ```
 
-For example, to install `spec-driven-development` and `incremental-implementation`:
+For example, to install `spec-driven-development` and `addy-incremental-implementation`:
 
 ```bash
 mkdir -p .opencode/skills
 cp -r /path/to/agent-skills/skills/spec-driven-development .opencode/skills/
-cp -r /path/to/agent-skills/skills/incremental-implementation .opencode/skills/
+cp -r /path/to/agent-skills/skills/addy-incremental-implementation .opencode/skills/
 ```
 
 #### Global installation
@@ -111,13 +111,13 @@ This project uses skills installed under `.opencode/skills/` (or a compatible pa
 
 Map the user's intent to the matching skill automatically:
 
-- Feature / new functionality → `spec-driven-development`, then `incremental-implementation` and `tdd-workflow`
+- Feature / new functionality → `spec-driven-development`, then `addy-incremental-implementation` and `tdd-workflow`
 - Planning / breakdown → `planning-and-task-breakdown`
 - Bug / failure / unexpected behavior → `addy-debugging-and-error-recovery`
 - Code review → `addy-code-review-and-quality`
 - Refactoring / simplification → `addy-code-simplification`
 - API or interface design → `addy-api-and-interface-design`
-- UI work → `frontend-ui-engineering`
+- UI work → `addy-frontend-ui-engineering`
 
 ## Execution Model
 
@@ -154,7 +154,7 @@ When your project's `AGENTS.md` instructs the agent to use skills, the agent eva
 
 Examples:
 
-- "build a feature" → `incremental-implementation` + `tdd-workflow`
+- "build a feature" → `addy-incremental-implementation` + `tdd-workflow`
 - "design a system" → `spec-driven-development`
 - "fix a bug" → `addy-debugging-and-error-recovery`
 - "review this code" → `addy-code-review-and-quality`
@@ -165,7 +165,7 @@ OpenCode does not require slash commands, but if you prefer them see the next se
 
 - DEFINE → `spec-driven-development`
 - PLAN → `planning-and-task-breakdown`
-- BUILD → `incremental-implementation` + `tdd-workflow`
+- BUILD → `addy-incremental-implementation` + `tdd-workflow`
 - VERIFY → `addy-debugging-and-error-recovery`
 - REVIEW → `addy-code-review-and-quality`
 - SHIP → `shipping-and-launch`

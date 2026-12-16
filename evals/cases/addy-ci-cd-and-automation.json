@@ -30,7 +30,7 @@
       },
       {
         "prompt": "Add structured logging to the checkout service",
-        "owner": "observability-and-instrumentation"
+        "owner": "addy-observability-and-instrumentation"
       }
     ]
   },
