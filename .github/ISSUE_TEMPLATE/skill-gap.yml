@@ -15,31 +15,31 @@ body:
       label: Affected skill
       description: Which skill did not work as expected?
       options:
-        - accessibility-engineering
-        - api-and-interface-design
-        - browser-testing-with-devtools
-        - ci-cd-and-automation
-        - code-review-and-quality
-        - code-simplification
-        - context-engineering
-        - debugging-and-error-recovery
-        - deprecation-and-migration
-        - documentation-and-adrs
-        - doubt-driven-development
-        - frontend-ui-engineering
-        - git-workflow-and-versioning
-        - idea-refine
-        - incremental-implementation
-        - interview-me
-        - observability-and-instrumentation
-        - performance-optimization
-        - planning-and-task-breakdown
-        - security-and-hardening
-        - shipping-and-launch
-        - source-driven-development
-        - spec-driven-development
-        - tdd-workflow
-        - using-agent-skills
+        - addy-accessibility-engineering
+        - addy-api-and-interface-design
+        - addy-browser-testing-with-devtools
+        - addy-ci-cd-and-automation
+        - addy-code-review-and-quality
+        - addy-code-simplification
+        - addy-context-engineering
+        - addy-debugging-and-error-recovery
+        - addy-deprecation-and-migration
+        - addy-documentation-and-adrs
+        - addy-doubt-driven-development
+        - addy-frontend-ui-engineering
+        - addy-git-workflow-and-versioning
+        - addy-idea-refine
+        - addy-incremental-implementation
+        - addy-interview-me
+        - addy-observability-and-instrumentation
+        - addy-performance-optimization
+        - addy-planning-and-task-breakdown
+        - addy-security-and-hardening
+        - addy-shipping-and-launch
+        - addy-source-driven-development
+        - addy-spec-driven-development
+        - addy-tdd-workflow
+        - addy-using-agent-skills
         - other / not sure
     validations:
       required: true

@@ -30,7 +30,7 @@ npx skills add sieener/agent-skills --list     # browse before installing
 Install a single skill:
 
 ```bash
-npx skills add sieener/agent-skills --skill spec-driven-development
+npx skills add sieener/agent-skills --skill addy-spec-driven-development
 ```
 
 By default `npx skills` installs into a tool-specific directory (often `.claude/skills/` or a shared location). OpenCode will discover skills placed there because it reads `.claude/skills/<name>/SKILL.md` and the generic `.agents/skills/<name>/SKILL.md` paths.
@@ -59,12 +59,12 @@ mkdir -p .opencode/skills
 cp -r /path/to/agent-skills/skills/<skill-name> .opencode/skills/
 ```
 
-For example, to install `spec-driven-development` and `incremental-implementation`:
+For example, to install `addy-spec-driven-development` and `addy-incremental-implementation`:
 
 ```bash
 mkdir -p .opencode/skills
-cp -r /path/to/agent-skills/skills/spec-driven-development .opencode/skills/
-cp -r /path/to/agent-skills/skills/incremental-implementation .opencode/skills/
+cp -r /path/to/agent-skills/skills/addy-spec-driven-development .opencode/skills/
+cp -r /path/to/agent-skills/skills/addy-incremental-implementation .opencode/skills/
 ```
 
 #### Global installation
@@ -87,7 +87,7 @@ If you already share skills across Claude Code and OpenCode, any of these locati
 
 ### What to copy
 
-Copy the directories under `skills/` (for example `skills/spec-driven-development/`). Each directory must contain a `SKILL.md` file. Do not copy the repository's root `AGENTS.md` or `CLAUDE.md`; those files configure development of this repository itself.
+Copy the directories under `skills/` (for example `skills/addy-spec-driven-development/`). Each directory must contain a `SKILL.md` file. Do not copy the repository's root `AGENTS.md` or `CLAUDE.md`; those files configure development of this repository itself.
 
 ## Project `AGENTS.md`
 
@@ -111,13 +111,13 @@ This project uses skills installed under `.opencode/skills/` (or a compatible pa
 
 Map the user's intent to the matching skill automatically:
 
-- Feature / new functionality → `spec-driven-development`, then `incremental-implementation` and `tdd-workflow`
-- Planning / breakdown → `planning-and-task-breakdown`
-- Bug / failure / unexpected behavior → `debugging-and-error-recovery`
-- Code review → `code-review-and-quality`
-- Refactoring / simplification → `code-simplification`
-- API or interface design → `api-and-interface-design`
-- UI work → `frontend-ui-engineering`
+- Feature / new functionality → `addy-spec-driven-development`, then `addy-incremental-implementation` and `addy-tdd-workflow`
+- Planning / breakdown → `addy-planning-and-task-breakdown`
+- Bug / failure / unexpected behavior → `addy-debugging-and-error-recovery`
+- Code review → `addy-code-review-and-quality`
+- Refactoring / simplification → `addy-code-simplification`
+- API or interface design → `addy-api-and-interface-design`
+- UI work → `addy-frontend-ui-engineering`
 
 ## Execution Model
 
@@ -154,21 +154,21 @@ When your project's `AGENTS.md` instructs the agent to use skills, the agent eva
 
 Examples:
 
-- "build a feature" → `incremental-implementation` + `tdd-workflow`
-- "design a system" → `spec-driven-development`
-- "fix a bug" → `debugging-and-error-recovery`
-- "review this code" → `code-review-and-quality`
+- "build a feature" → `addy-incremental-implementation` + `addy-tdd-workflow`
+- "design a system" → `addy-spec-driven-development`
+- "fix a bug" → `addy-debugging-and-error-recovery`
+- "review this code" → `addy-code-review-and-quality`
 
 ### 3. Lifecycle Mapping (Implicit Commands)
 
 OpenCode does not require slash commands, but if you prefer them see the next section. In agent-driven mode the lifecycle is mapped implicitly:
 
-- DEFINE → `spec-driven-development`
-- PLAN → `planning-and-task-breakdown`
-- BUILD → `incremental-implementation` + `tdd-workflow`
-- VERIFY → `debugging-and-error-recovery`
-- REVIEW → `code-review-and-quality`
-- SHIP → `shipping-and-launch`
+- DEFINE → `addy-spec-driven-development`
+- PLAN → `addy-planning-and-task-breakdown`
+- BUILD → `addy-incremental-implementation` + `addy-tdd-workflow`
+- VERIFY → `addy-debugging-and-error-recovery`
+- REVIEW → `addy-code-review-and-quality`
+- SHIP → `addy-shipping-and-launch`
 
 ### Copy the optional slash commands
 
@@ -188,7 +188,7 @@ A typical command file looks like:
 description: Break work into small verifiable tasks
 ---
 
-Invoke the planning-and-task-breakdown skill. Read the spec and create tasks with acceptance criteria.
+Invoke the addy-planning-and-task-breakdown skill. Read the spec and create tasks with acceptance criteria.
 ```
 
 Save it as `.opencode/commands/plan.md` to enable `/plan` in OpenCode.
@@ -204,7 +204,7 @@ Add authentication to this app
 
 Agent behavior:
 - Detects feature work
-- Invokes `spec-driven-development`
+- Invokes `addy-spec-driven-development`
 - Produces a spec before writing code
 - Moves to planning and implementation skills
 
@@ -216,7 +216,7 @@ This endpoint is returning 500 errors
 ```
 
 Agent behavior:
-- Invokes `debugging-and-error-recovery`
+- Invokes `addy-debugging-and-error-recovery`
 - Reproduces → localizes → fixes → adds guards
 
 ### Example 3: Code Review
@@ -227,7 +227,7 @@ Review this PR
 ```
 
 Agent behavior:
-- Invokes `code-review-and-quality`
+- Invokes `addy-code-review-and-quality`
 - Applies structured review (correctness, design, readability, etc.)
 
 ## Agent Expectations

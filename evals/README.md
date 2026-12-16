@@ -29,9 +29,9 @@ node scripts/run-evals.js
 node scripts/run-evals.js --min-rank1 95  # enforce the current routing floor
 
 # Tier 3 — behavioral, runs each eval through headless claude, then grades it
-node scripts/run-evals.js --behavioral tdd-workflow            # spends tokens
-node scripts/run-evals.js --behavioral tdd-workflow --dry-run  # prints the plan only
-node scripts/run-evals.js --behavioral tdd-workflow --eval 1   # run only case 1
+node scripts/run-evals.js --behavioral addy-tdd-workflow            # spends tokens
+node scripts/run-evals.js --behavioral addy-tdd-workflow --dry-run  # prints the plan only
+node scripts/run-evals.js --behavioral addy-tdd-workflow --eval 1   # run only case 1
 ```
 
 `--eval <id>` selects one behavioral case by its integer `id` (including `0`)
@@ -70,8 +70,8 @@ Use `--record` to keep a generation for later grading, and `--model` to pin the
 requested executor and grader model:
 
 ```bash
-node scripts/run-evals.js --behavioral documentation-and-adrs --record --model <model>
-node scripts/run-evals.js --regrade <printed-record-path> --rubric evals/cases/documentation-and-adrs.json --model <model>
+node scripts/run-evals.js --behavioral addy-documentation-and-adrs --record --model <model>
+node scripts/run-evals.js --regrade <printed-record-path> --rubric evals/cases/addy-documentation-and-adrs.json --model <model>
 ```
 
 Recording is opt-in. Each eval writes a unique `*.record.json` in `evals/results/`
@@ -120,7 +120,7 @@ claude plugin eval . --case code-review-fires --runs 1 --ablation none     # one
 
 A case is a directory holding `prompt.md` (frontmatter: turn and tool limits; body: the prompt, sent verbatim) and one grader per file under `graders/`. Reports land in `evals/plugin/results/<timestamp>/`, already gitignored. Every run and every `llm` grader is a real model call on your account, so this runs on demand and never in CI, like Tier 3.
 
-Two rules keep it honest. The manifest's `experimental.evals` key scopes the scan to `evals/plugin/`, so a fixture elsewhere under `evals/` is never read as a case. And a `tool_used: Skill` grader only says whether the skill fired; in a two-arm run it is excluded from the score, so pair it with a grader on the reply itself. `code-review-fires` shows the pattern: the fired indicator, a free `regex` grader that looks for the skill's severity taxonomy (Critical, Required, Nit, Optional, Consider, FYI) used as a heading or as a label, and one `llm` judge on the planted off-by-one. `code-review-stays-quiet` is the precision check: the review skill must not fire on a test-first request, and its `Δ` is expected to be 0; a second, unscored indicator records whether tdd-workflow fires instead.
+Two rules keep it honest. The manifest's `experimental.evals` key scopes the scan to `evals/plugin/`, so a fixture elsewhere under `evals/` is never read as a case. And a `tool_used: Skill` grader only says whether the skill fired; in a two-arm run it is excluded from the score, so pair it with a grader on the reply itself. `code-review-fires` shows the pattern: the fired indicator, a free `regex` grader that looks for the skill's severity taxonomy (Critical, Required, Nit, Optional, Consider, FYI) used as a heading or as a label, and one `llm` judge on the planted off-by-one. `code-review-stays-quiet` is the precision check: the review skill must not fire on a test-first request, and its `Δ` is expected to be 0; a second, unscored indicator records whether addy-tdd-workflow fires instead.
 
 What the first runs taught (Claude Code 2.1.278, claude-opus-5). Skill invocation is stochastic: the review skill fired in 5 of 7 runs on the phrasing the case uses, and tdd-workflow fired in 2 of 7 runs on the test-first prompt, so read `Δ` and the report rather than the exit code, or pass `--threshold 0.8` as the CI example in the docs does. In one run the review skill did not fire and the reply still used its severity taxonomy as headings, which no baseline run did in nine; the loaded skill descriptions may shape the reply even without an invocation. Phrasing matters, and the description is the lever. With the original description, "Review this diff before I merge it", "Can you do a proper code review of this change before I merge it?" and "Review this pull request for me before it goes into main" rarely fired the skill; the model reviewed the diff on its own, competently but without the verdict, the severity tiers or the five-axis pass. Describing what the skill adds did not help, and neither did naming diffs and pull requests on their own; what made the difference was saying that the skill applies even when the diff is pasted inline, which is the case the model was treating as "I can just do this myself". On claude-opus-5-5 with the model pinned, that one clause took the four review phrasings from 7 of 27 fires to 21 of 27, left the nine adjacent must-not-fire prompts at 0 of 27 both ways, and moved the plainest phrasing from 0 of 9 to 3 of 9, so it is better, not solved. `code-review-stays-quiet-on-commit-message` guards that clause: a pasted diff with a commit-message request must not fire the review skill. One practical rule from the same day: pin `--model` and record the Claude Code version whenever you report numbers, because the CLI updates itself and the default model changed twice between morning and evening. Since #714 the lifecycle commands are user-invoked only, so the model reaches a skill directly, and a `tool_used: Skill` grader matches the skill name alone.
 
@@ -146,13 +146,13 @@ One file per skill: `evals/cases/<skill-name>.json`.
 
 ```json
 {
-  "skill_name": "tdd-workflow",
+  "skill_name": "addy-tdd-workflow",
   "trigger": {
     "positive": [
       { "prompt": "Write a failing test for this bug before fixing it", "top_k": 3 }
     ],
     "negative": [
-      { "prompt": "Update the architecture diagram in the docs", "owner": "documentation-and-adrs" }
+      { "prompt": "Update the architecture diagram in the docs", "owner": "addy-documentation-and-adrs" }
     ]
   },
   "evals": [

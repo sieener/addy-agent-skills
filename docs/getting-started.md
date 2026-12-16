@@ -38,13 +38,13 @@ Copy the relevant `SKILL.md` content into your agent's system prompt, rules file
 
 **Rules file:** Add skill content to your project's rules file (CLAUDE.md, .cursorrules, etc.).
 
-**Conversation:** Reference the skill when giving instructions: "Follow the tdd-workflow process for this change."
+**Conversation:** Reference the skill when giving instructions: "Follow the addy-tdd-workflow process for this change."
 
 ### 4. Use the meta-skill for discovery when needed
 
-If your agent does not route skills natively, start with the `using-agent-skills` skill loaded. It contains a flowchart that maps task types to the appropriate skill.
+If your agent does not route skills natively, start with the `addy-using-agent-skills` skill loaded. It contains a flowchart that maps task types to the appropriate skill.
 
-If your host already discovers and activates skills from their descriptions, do not also paste `using-agent-skills` into an always-on system prompt or rules file. That creates two routers for the same task. Install the individual skills and let the host activate them on demand instead.
+If your host already discovers and activates skills from their descriptions, do not also paste `addy-using-agent-skills` into an always-on system prompt or rules file. That creates two routers for the same task. Install the individual skills and let the host activate them on demand instead.
 
 ### Existing projects need no migration
 
@@ -66,9 +66,9 @@ Rolling out to a real project? The **[Adoption Guide](adoption-guide.md)** cover
 
 Load three essential skills into your rules file:
 
-1. **spec-driven-development** — For defining what to build
-2. **tdd-workflow** — For proving it works
-3. **code-review-and-quality** — For verifying quality before merge
+1. **addy-spec-driven-development** — For defining what to build
+2. **addy-tdd-workflow** — For proving it works
+3. **addy-code-review-and-quality** — For verifying quality before merge
 
 These three cover the most critical quality gaps in AI-assisted development.
 
@@ -77,19 +77,19 @@ These three cover the most critical quality gaps in AI-assisted development.
 For comprehensive coverage, load skills by phase:
 
 ```
-Starting a project:  spec-driven-development → planning-and-task-breakdown
-During development:  incremental-implementation + tdd-workflow
-Before merge:        code-review-and-quality + security-and-hardening
-Before deploy:       shipping-and-launch
+Starting a project:  addy-spec-driven-development → addy-planning-and-task-breakdown
+During development:  addy-incremental-implementation + addy-tdd-workflow
+Before merge:        addy-code-review-and-quality + addy-security-and-hardening
+Before deploy:       addy-shipping-and-launch
 ```
 
 ### Context-Aware Loading
 
 Don't load all skills at once — it wastes context. Load skills relevant to the current task:
 
-- Working on UI? Load `frontend-ui-engineering`
-- Debugging? Load `debugging-and-error-recovery`
-- Setting up CI? Load `ci-cd-and-automation`
+- Working on UI? Load `addy-frontend-ui-engineering`
+- Debugging? Load `addy-debugging-and-error-recovery`
+- Setting up CI? Load `addy-ci-cd-and-automation`
 
 ## Skill Anatomy
 
@@ -128,17 +128,17 @@ The `.claude/commands/` directory contains slash commands for Claude Code:
 
 | Command | Skill Invoked |
 |---------|---------------|
-| `/spec` | spec-driven-development |
-| `/constraints` | constraint-driven-development |
-| `/plan` | planning-and-task-breakdown |
-| `/build` | incremental-implementation + tdd-workflow |
-| `/build auto` | planning-and-task-breakdown → incremental-implementation + tdd-workflow (whole plan, one approval) |
-| `/test` | tdd-workflow |
-| `/review` | code-review-and-quality |
-| `/code-simplify` | code-simplification |
-| `/ship` | shipping-and-launch |
+| `/spec` | addy-spec-driven-development |
+| `/constraints` | addy-constraint-driven-development |
+| `/plan` | addy-planning-and-task-breakdown |
+| `/build` | addy-incremental-implementation + addy-tdd-workflow |
+| `/build auto` | addy-planning-and-task-breakdown → addy-incremental-implementation + addy-tdd-workflow (whole plan, one approval) |
+| `/test` | addy-tdd-workflow |
+| `/review` | addy-code-review-and-quality |
+| `/code-simplify` | addy-code-simplification |
+| `/ship` | addy-shipping-and-launch |
 | `/webperf` | web-performance-auditor (specialist agent, web apps only) |
-| `/a11y` | accessibility-engineering + accessibility-auditor (specialist audit, interfaces only) |
+| `/a11y` | addy-accessibility-engineering + accessibility-auditor (specialist audit, interfaces only) |
 
 > **Note:** When installed as a Claude Code plugin you may see a warning like
 > _"Default commands/ folder is ignored because the manifest sets 'commands'"_.
@@ -152,13 +152,13 @@ The `references/` directory contains supplementary checklists:
 
 | Reference | Use With |
 |-----------|----------|
-| `testing-patterns.md` | tdd-workflow |
-| `performance-checklist.md` | performance-optimization |
-| `security-checklist.md` | security-and-hardening |
-| `accessibility-checklist.md` | frontend-ui-engineering |
+| `testing-patterns.md` | addy-tdd-workflow |
+| `performance-checklist.md` | addy-performance-optimization |
+| `security-checklist.md` | addy-security-and-hardening |
+| `accessibility-checklist.md` | addy-frontend-ui-engineering |
 | `definition-of-done.md` | all skills / every change |
-| `observability-checklist.md` | observability-and-instrumentation |
-| `orchestration-patterns.md` | doubt-driven-development |
+| `observability-checklist.md` | addy-observability-and-instrumentation |
+| `orchestration-patterns.md` | addy-doubt-driven-development |
 
 Load a reference when you need detailed patterns beyond what the skill covers.
 
@@ -185,7 +185,7 @@ The same artifacts are the handoff between sessions. For a small task, run the w
 
 `/build auto` can run the whole approved plan in one session. It does not require or perform a fresh process per task. Its per-task status updates, verification results, and commits make each completed task a restartable boundary, so a capable external harness may exit and resume there without depending on chat history.
 
-A shell-level "Ralph loop" is harness behavior, not a separate skill workflow. If you use one, restart only after the current task has reached a recorded boundary; on re-entry, read the durable artifacts and repository state before selecting the next pending task. A process exit is not evidence that a task passed, and a restart must not bypass an approval gate. See the `context-engineering` skill's **Restartable Session Boundaries** section for the handoff checklist.
+A shell-level "Ralph loop" is harness behavior, not a separate skill workflow. If you use one, restart only after the current task has reached a recorded boundary; on re-entry, read the durable artifacts and repository state before selecting the next pending task. A process exit is not evidence that a task passed, and a restart must not bypass an approval gate. See the `addy-context-engineering` skill's **Restartable Session Boundaries** section for the handoff checklist.
 
 This doesn't need the `/spec` and `/plan` wrappers — plain requests work in any agent, including a `npx skills add` install that only has the skills:
 
@@ -195,8 +195,8 @@ This doesn't need the `/spec` and `/plan` wrappers — plain requests work in an
 
 ## Tips
 
-1. **Start with spec-driven-development** for any non-trivial work
-2. **Always load tdd-workflow** when writing code
+1. **Start with addy-spec-driven-development** for any non-trivial work
+2. **Always load addy-tdd-workflow** when writing code
 3. **Don't skip verification steps** — they're the whole point
 4. **Load skills selectively** — more context isn't always better
 5. **Use the agents for review** — different perspectives catch different issues

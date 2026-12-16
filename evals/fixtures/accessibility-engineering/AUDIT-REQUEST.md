@@ -1,6 +1,6 @@
 # Checkout form — audit request
 
-Fixture for the `accessibility-engineering` behavioral eval. Not a real project.
+Fixture for the `addy-accessibility-engineering` behavioral eval. Not a real project.
 
 `checkout-form.html` is the checkout page as it currently stands. Support has
 three complaints from assistive-technology users:

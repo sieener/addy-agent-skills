@@ -23,14 +23,14 @@ OpenCode uses a **skill-driven execution model** powered by the `skill` tool and
 
 The agent should automatically map user intent to skills:
 
-- Feature / new functionality → `spec-driven-development`, then `incremental-implementation`, `tdd-workflow`
-- Planning / breakdown → `planning-and-task-breakdown`
-- Bug / failure / unexpected behavior → `debugging-and-error-recovery`
-- Code review → `code-review-and-quality`
-- Refactoring / simplification → `code-simplification`
-- API or interface design → `api-and-interface-design`
-- UI work → `frontend-ui-engineering`
-- Accessibility audit / a11y review → `accessibility-engineering`
+- Feature / new functionality → `addy-spec-driven-development`, then `addy-incremental-implementation`, `addy-tdd-workflow`
+- Planning / breakdown → `addy-planning-and-task-breakdown`
+- Bug / failure / unexpected behavior → `addy-debugging-and-error-recovery`
+- Code review → `addy-code-review-and-quality`
+- Refactoring / simplification → `addy-code-simplification`
+- API or interface design → `addy-api-and-interface-design`
+- UI work → `addy-frontend-ui-engineering`
+- Accessibility audit / a11y review → `addy-accessibility-engineering`
 
 ### Lifecycle Mapping (Implicit Commands)
 
@@ -38,12 +38,12 @@ OpenCode does not support slash commands like `/spec` or `/plan`.
 
 Instead, the agent must internally follow this lifecycle:
 
-- DEFINE → `spec-driven-development`
-- PLAN → `planning-and-task-breakdown`
-- BUILD → `incremental-implementation` + `tdd-workflow`
-- VERIFY → `debugging-and-error-recovery`
-- REVIEW → `code-review-and-quality`
-- SHIP → `shipping-and-launch`
+- DEFINE → `addy-spec-driven-development`
+- PLAN → `addy-planning-and-task-breakdown`
+- BUILD → `addy-incremental-implementation` + `addy-tdd-workflow`
+- VERIFY → `addy-debugging-and-error-recovery`
+- REVIEW → `addy-code-review-and-quality`
+- SHIP → `addy-shipping-and-launch`
 
 ### Execution Model
 

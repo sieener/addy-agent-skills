@@ -52,8 +52,8 @@ afterEach(() => {
 test('passes when a skill reaches the shared checklist through a skill-local copy', () => {
   const root = makeSandbox();
   writeFile(root, 'references/definition-of-done.md', '# Definition of Done\n');
-  copyShared(root, 'using-agent-skills', 'definition-of-done.md');
-  writeFile(root, 'skills/using-agent-skills/SKILL.md', 'See `references/shared/definition-of-done.md`.\n');
+  copyShared(root, 'addy-using-agent-skills', 'definition-of-done.md');
+  writeFile(root, 'skills/addy-using-agent-skills/SKILL.md', 'See `references/shared/definition-of-done.md`.\n');
 
   const result = run(root);
 
@@ -67,7 +67,7 @@ test('fails when a skill links the shared checklist outside its own directory', 
   writeFile(root, 'references/definition-of-done.md', '# Definition of Done\n');
   writeFile(
     root,
-    'skills/using-agent-skills/SKILL.md',
+    'skills/addy-using-agent-skills/SKILL.md',
     'See `../../references/definition-of-done.md`.\n'
   );
 
@@ -88,7 +88,7 @@ test('fails when a skill links the shared checklist as if it were colocated', ()
   writeFile(root, 'references/definition-of-done.md', '# Definition of Done\n');
   writeFile(
     root,
-    'skills/using-agent-skills/SKILL.md',
+    'skills/addy-using-agent-skills/SKILL.md',
     'See `references/definition-of-done.md`.\n'
   );
 
@@ -98,7 +98,7 @@ test('fails when a skill links the shared checklist as if it were colocated', ()
   assert.match(result.stdout, /1 skills checked — 1 error\(s\) — FAILED/);
   assert.match(
     result.stdout,
-    /L1: references\/definition-of-done\.md — resolves to skills\/using-agent-skills\/references\/definition-of-done\.md/
+    /L1: references\/definition-of-done\.md — resolves to skills\/addy-using-agent-skills\/references\/definition-of-done\.md/
   );
   assert.match(result.stdout, /run `node scripts\/sync-shared-references\.js` to copy it into the skill/);
 });
@@ -106,7 +106,7 @@ test('fails when a skill links the shared checklist as if it were colocated', ()
 test('checks markdown link syntax, not just backtick mentions', () => {
   const root = makeSandbox();
   writeFile(root, 'references/definition-of-done.md', '# Definition of Done\n');
-  writeFile(root, 'skills/using-agent-skills/SKILL.md', 'See [DoD](references/definition-of-done.md).\n');
+  writeFile(root, 'skills/addy-using-agent-skills/SKILL.md', 'See [DoD](references/definition-of-done.md).\n');
 
   const result = run(root);
 
@@ -234,7 +234,7 @@ test('counts errors from SKILL.md and its reference files together', () => {
 test('fails when a link points at a checklist that no longer exists', () => {
   const root = makeSandbox();
   writeFile(root, 'references/definition-of-done.md', '# Definition of Done\n');
-  writeFile(root, 'skills/shipping-and-launch/SKILL.md', 'See `../../references/renamed.md`.\n');
+  writeFile(root, 'skills/addy-shipping-and-launch/SKILL.md', 'See `../../references/renamed.md`.\n');
 
   const result = run(root);
 
@@ -250,16 +250,16 @@ test('ignores paths that are not references/ links', () => {
   writeFile(root, 'references/definition-of-done.md', '# Definition of Done\n');
   writeFile(
     root,
-    'skills/planning-and-task-breakdown/SKILL.md',
+    'skills/addy-planning-and-task-breakdown/SKILL.md',
     [
       'Save the task list to `tasks/todo.md` and the plan to `tasks/plan.md`.',
       'Record findings in `PERF.md` or `docs/ideas/[idea-name].md`.',
-      'Related: `skills/incremental-implementation/SKILL.md`.',
+      'Related: `skills/addy-incremental-implementation/SKILL.md`.',
       'See `references/shared/definition-of-done.md`.',
       '',
     ].join('\n')
   );
-  copyShared(root, 'planning-and-task-breakdown', 'definition-of-done.md');
+  copyShared(root, 'addy-planning-and-task-breakdown', 'definition-of-done.md');
 
   const result = run(root);
 
@@ -273,7 +273,7 @@ test('reports every unresolvable link, not just the first per skill', () => {
   writeFile(root, 'references/performance-checklist.md', '# Performance\n');
   writeFile(
     root,
-    'skills/code-review-and-quality/SKILL.md',
+    'skills/addy-code-review-and-quality/SKILL.md',
     ['See `references/security-checklist.md`.', 'And `references/performance-checklist.md`.', ''].join('\n')
   );
 
@@ -286,10 +286,10 @@ test('reports every unresolvable link, not just the first per skill', () => {
 test('a link inside a fenced block is an example, not a link to resolve', () => {
   const root = makeSandbox();
   writeFile(root, 'references/definition-of-done.md', '# DoD\n');
-  copyShared(root, 'using-agent-skills', 'definition-of-done.md');
+  copyShared(root, 'addy-using-agent-skills', 'definition-of-done.md');
   writeFile(
     root,
-    'skills/using-agent-skills/SKILL.md',
+    'skills/addy-using-agent-skills/SKILL.md',
     [
       'Shared checklists come through the skill-local copy:',
       '',
@@ -314,7 +314,7 @@ test('fence exemption follows CommonMark rather than a bare ``` match', () => {
   const root = makeSandbox();
   writeFile(
     root,
-    'skills/using-agent-skills/SKILL.md',
+    'skills/addy-using-agent-skills/SKILL.md',
     [
       '~~~markdown',
       '[a](references/missing-a.md)',
@@ -339,7 +339,7 @@ test('a real broken link outside any fence is still reported', () => {
   const root = makeSandbox();
   writeFile(
     root,
-    'skills/using-agent-skills/SKILL.md',
+    'skills/addy-using-agent-skills/SKILL.md',
     [
       '```markdown',
       '[shown as an example](references/example-only.md)',

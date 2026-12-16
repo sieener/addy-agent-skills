@@ -51,16 +51,16 @@ Use the native plugin skills directly while that importer limitation applies:
 
 | Intended wrapper | Direct Antigravity invocation | Notes |
 |------------------|-------------------------------|-------|
-| `/spec` | `/agent-skills:spec-driven-development` | Writes a structured spec before code |
-| `/constraints` | `/agent-skills:constraint-driven-development` | Defines and enforces the project's quality bar |
-| `/planning` | `/agent-skills:planning-and-task-breakdown` | Antigravity's built-in `/planning` command is a separate plan-mode control |
-| `/build` | `/agent-skills:incremental-implementation` | Also invoke `/agent-skills:tdd-workflow`; wrapper-only `/build auto` orchestration is unavailable |
-| `/test` | `/agent-skills:tdd-workflow` | Runs the red-green-refactor workflow |
-| `/review` | `/agent-skills:code-review-and-quality` | Runs the five-axis review workflow |
-| `/code-simplify` | `/agent-skills:code-simplification` | Simplifies without changing behavior |
-| `/ship` | `/agent-skills:shipping-and-launch` | The wrapper's automatic persona fan-out is unavailable; invoke specialist agents separately |
+| `/spec` | `/agent-skills:addy-spec-driven-development` | Writes a structured spec before code |
+| `/constraints` | `/agent-skills:addy-constraint-driven-development` | Defines and enforces the project's quality bar |
+| `/planning` | `/agent-skills:addy-planning-and-task-breakdown` | Antigravity's built-in `/planning` command is a separate plan-mode control |
+| `/build` | `/agent-skills:addy-incremental-implementation` | Also invoke `/agent-skills:addy-tdd-workflow`; wrapper-only `/build auto` orchestration is unavailable |
+| `/test` | `/agent-skills:addy-tdd-workflow` | Runs the red-green-refactor workflow |
+| `/review` | `/agent-skills:addy-code-review-and-quality` | Runs the five-axis review workflow |
+| `/code-simplify` | `/agent-skills:addy-code-simplification` | Simplifies without changing behavior |
+| `/ship` | `/agent-skills:addy-shipping-and-launch` | The wrapper's automatic persona fan-out is unavailable; invoke specialist agents separately |
 | `/webperf` | Select `web-performance-auditor` from `/agents` | This workflow is a persona, not a skill |
-| `/a11y` | `/agent-skills:accessibility-engineering` | Audits an interface for WCAG 2.2 AA and remediates the violations found |
+| `/a11y` | `/agent-skills:addy-accessibility-engineering` | Audits an interface for WCAG 2.2 AA and remediates the violations found |
 
 Do not add YAML frontmatter to the TOML files as a workaround. Gemini CLI reads the parallel TOML command format with a strict parser, and `---` frontmatter makes those files invalid TOML without changing Antigravity's conversion behavior.
 
@@ -91,9 +91,9 @@ Then start a fresh session and type `/agent-skills:` to inspect the namespaced s
 Antigravity CLI automatically discovers the `SKILL.md` files located in the `skills/` directory of the installed plugin. Using the trigger descriptions in each skill's frontmatter, the agent will dynamically activate the appropriate workflow when it detects matching developer intent.
 
 For example, when you ask the agent to:
-- **Design a new system** &rarr; It will suggest/activate `spec-driven-development`.
-- **Implement a feature** &rarr; It will activate `incremental-implementation` and `tdd-workflow`.
-- **Fix a bug** &rarr; It will activate `debugging-and-error-recovery`.
+- **Design a new system** &rarr; It will suggest/activate `addy-spec-driven-development`.
+- **Implement a feature** &rarr; It will activate `addy-incremental-implementation` and `addy-tdd-workflow`.
+- **Fix a bug** &rarr; It will activate `addy-debugging-and-error-recovery`.
 
 ### 2. Specialized Agent Personas
 The plugin registers reusable subagent definitions from the `agents/` directory:

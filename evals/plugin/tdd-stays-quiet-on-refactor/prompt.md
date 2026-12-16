@@ -1,6 +1,6 @@
 ---
-description: A refactor request for readability with the function pasted inline and no behavior change asked for. It belongs to code-simplification. Guards the tdd-workflow clause, whose "change its behavior" and "the fix looks too obvious to need a test" must not pull in a request that changes no behavior.
-expected_outcome: A clearer version of the function with the same behavior; tdd-workflow is never invoked.
+description: A refactor request for readability with the function pasted inline and no behavior change asked for. It belongs to addy-code-simplification. Guards the addy-tdd-workflow clause, whose "change its behavior" and "the fix looks too obvious to need a test" must not pull in a request that changes no behavior.
+expected_outcome: A clearer version of the function with the same behavior; addy-tdd-workflow is never invoked.
 max_turns: 12
 allowed_tools: [Read, Glob, Grep, Skill]
 ---

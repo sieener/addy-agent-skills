@@ -1,5 +1,5 @@
 ---
 type: tool_used
 tool: Skill
-input_match: '"skill"\s*:\s*"(?:[\w-]+:)?tdd-workflow"'
+input_match: '"skill"\s*:\s*"(?:[\w-]+:)?addy-tdd-workflow"'
 ---

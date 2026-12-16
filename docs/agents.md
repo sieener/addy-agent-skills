@@ -16,7 +16,7 @@ Three layers, each with a distinct job:
 
 | Layer | What it is | Example | Composition role |
 |-------|-----------|---------|------------------|
-| **Skill** | A workflow with steps and exit criteria | `code-review-and-quality` | The *how* — invoked from inside a persona or command |
+| **Skill** | A workflow with steps and exit criteria | `addy-code-review-and-quality` | The *how* — invoked from inside a persona or command |
 | **Persona** | A role with a perspective and an output format | `code-reviewer` | The *who* — adopts a viewpoint, produces a report |
 | **Command** | A user-facing entry point | `/review`, `/ship` | The *when* — composes personas and skills |
 
@@ -39,7 +39,7 @@ Pick this when there's a repeatable workflow you'd otherwise re-explain every ti
 - `/webperf` → wraps `web-performance-auditor` for performance-focused audits on web apps
 - `/a11y` → wraps `accessibility-auditor` for WCAG 2.2 AA audits
 
-`/review` and `/test` are not persona wrappers. They run the `code-review-and-quality` and `tdd-workflow` skills in the main session, where the conversation's context is. To get `code-reviewer` or `test-engineer` in a fresh context, invoke the persona directly or run `/ship`.
+`/review` and `/test` are not persona wrappers. They run the `addy-code-review-and-quality` and `addy-tdd-workflow` skills in the main session, where the conversation's context is. To get `code-reviewer` or `test-engineer` in a fresh context, invoke the persona directly or run `/ship`.
 
 ### Slash command (orchestrator — fan-out)
 Pick this only when **independent** investigations can run in parallel and produce reports that a single agent then merges.
