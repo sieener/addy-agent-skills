@@ -3,7 +3,7 @@ description: Run TDD workflow — write failing tests, implement, verify. For bu
 disable-model-invocation: true
 ---
 
-Invoke the tdd-workflow skill.
+Invoke the addy-tdd-workflow skill.
 
 For new features:
 1. Write tests that describe the expected behavior (they should FAIL)

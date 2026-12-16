@@ -183,7 +183,7 @@ This is about skill *content*; the portability of `references/` *paths* is a sep
 Reference other skills by name:
 
 ```markdown
-Follow the `tdd-workflow` skill for writing tests.
+Follow the `addy-tdd-workflow` skill for writing tests.
 If the build breaks, use the `addy-debugging-and-error-recovery` skill.
 ```
 

@@ -39,7 +39,7 @@ Pick this when there's a repeatable workflow you'd otherwise re-explain every ti
 - `/webperf` → wraps `web-performance-auditor` for performance-focused audits on web apps
 - `/a11y` → wraps `accessibility-auditor` for WCAG 2.2 AA audits
 
-`/review` and `/test` are not persona wrappers. They run the `addy-code-review-and-quality` and `tdd-workflow` skills in the main session, where the conversation's context is. To get `code-reviewer` or `test-engineer` in a fresh context, invoke the persona directly or run `/ship`.
+`/review` and `/test` are not persona wrappers. They run the `addy-code-review-and-quality` and `addy-tdd-workflow` skills in the main session, where the conversation's context is. To get `code-reviewer` or `test-engineer` in a fresh context, invoke the persona directly or run `/ship`.
 
 ### Slash command (orchestrator — fan-out)
 Pick this only when **independent** investigations can run in parallel and produce reports that a single agent then merges.

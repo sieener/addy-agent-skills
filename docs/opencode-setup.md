@@ -111,7 +111,7 @@ This project uses skills installed under `.opencode/skills/` (or a compatible pa
 
 Map the user's intent to the matching skill automatically:
 
-- Feature / new functionality → `addy-spec-driven-development`, then `addy-incremental-implementation` and `tdd-workflow`
+- Feature / new functionality → `addy-spec-driven-development`, then `addy-incremental-implementation` and `addy-tdd-workflow`
 - Planning / breakdown → `addy-planning-and-task-breakdown`
 - Bug / failure / unexpected behavior → `addy-debugging-and-error-recovery`
 - Code review → `addy-code-review-and-quality`
@@ -154,7 +154,7 @@ When your project's `AGENTS.md` instructs the agent to use skills, the agent eva
 
 Examples:
 
-- "build a feature" → `addy-incremental-implementation` + `tdd-workflow`
+- "build a feature" → `addy-incremental-implementation` + `addy-tdd-workflow`
 - "design a system" → `addy-spec-driven-development`
 - "fix a bug" → `addy-debugging-and-error-recovery`
 - "review this code" → `addy-code-review-and-quality`
@@ -165,7 +165,7 @@ OpenCode does not require slash commands, but if you prefer them see the next se
 
 - DEFINE → `addy-spec-driven-development`
 - PLAN → `addy-planning-and-task-breakdown`
-- BUILD → `addy-incremental-implementation` + `tdd-workflow`
+- BUILD → `addy-incremental-implementation` + `addy-tdd-workflow`
 - VERIFY → `addy-debugging-and-error-recovery`
 - REVIEW → `addy-code-review-and-quality`
 - SHIP → `addy-shipping-and-launch`

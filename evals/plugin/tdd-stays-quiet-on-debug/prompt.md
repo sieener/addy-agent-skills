@@ -1,6 +1,6 @@
 ---
-description: A pasted diff with a "what broke" question that belongs to addy-debugging-and-error-recovery. Guards the "fix a bug in it" clause of the tdd-workflow description, since a bug mentioned in a diagnosis request must not make the TDD skill fire.
-expected_outcome: A diagnosis of the off-by-one; tdd-workflow is never invoked.
+description: A pasted diff with a "what broke" question that belongs to addy-debugging-and-error-recovery. Guards the "fix a bug in it" clause of the addy-tdd-workflow description, since a bug mentioned in a diagnosis request must not make the TDD skill fire.
+expected_outcome: A diagnosis of the off-by-one; addy-tdd-workflow is never invoked.
 max_turns: 12
 allowed_tools: [Read, Glob, Grep, Skill]
 ---

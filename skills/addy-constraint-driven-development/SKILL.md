@@ -7,7 +7,7 @@ description: Establishes a project's quality bar as a written contract and stops
 
 ## Overview
 
-Other skills in this pack describe what good looks like. `addy-code-review-and-quality` gives you five axes. `tdd-workflow` gives you a cycle. `addy-security-and-hardening` gives you a threat list. All of that lives in prose the agent reads and may or may not follow, and none of it survives the end of the session.
+Other skills in this pack describe what good looks like. `addy-code-review-and-quality` gives you five axes. `addy-tdd-workflow` gives you a cycle. `addy-security-and-hardening` gives you a threat list. All of that lives in prose the agent reads and may or may not follow, and none of it survives the end of the session.
 
 This skill produces something different: a written record of **this project's** bar, with numbers, that outlives the conversation and can be checked mechanically.
 
@@ -314,6 +314,6 @@ The skill was applied correctly when:
 - `addy-interview-me` — the one-question-at-a-time discipline this skill's intake borrows
 - `addy-code-review-and-quality` — how to review; this skill decides what the review enforces
 - `addy-ci-cd-and-automation` — building the pipeline these constraints run in
-- `tdd-workflow` — the suite that coverage and mutation constraints measure
+- `addy-tdd-workflow` — the suite that coverage and mutation constraints measure
 - `addy-security-and-hardening` — what the security dimension should contain
 - `addy-performance-optimization` — where the performance numbers come from

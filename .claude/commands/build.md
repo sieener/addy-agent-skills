@@ -3,7 +3,7 @@ description: Implement tasks incrementally — build, test, verify, commit. Add 
 disable-model-invocation: true
 ---
 
-Invoke the addy-incremental-implementation skill alongside tdd-workflow.
+Invoke the addy-incremental-implementation skill alongside addy-tdd-workflow.
 
 ## Modes
 

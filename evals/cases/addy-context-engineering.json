@@ -18,7 +18,7 @@
     "negative": [
       {
         "prompt": "Write unit tests for the date parser",
-        "owner": "tdd-workflow"
+        "owner": "addy-tdd-workflow"
       },
       {
         "prompt": "Harden this endpoint against SQL injection",

@@ -6,12 +6,12 @@ Skills encode the workflows, quality gates, and best practices that senior engin
 
 ## This fork
 
-`sieener/agent-skills` is a fork of [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills). It renames upstream's test-first skill to `tdd-workflow`, so it can sit beside other plugins' skills.
+`sieener/agent-skills` is a fork of [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills). It renames upstream's test-first skill to `addy-tdd-workflow`, so it can sit beside other plugins' skills.
 
 ```bash
 npx skills add sieener/agent-skills                        # install the skills
 npx skills add sieener/agent-skills --list                 # browse first
-npx skills add sieener/agent-skills --skill tdd-workflow   # one skill
+npx skills add sieener/agent-skills --skill addy-tdd-workflow   # one skill
 npx skills add sieener/agent-skills@vX.Y.Z                 # pin a release tag
 ```
 
@@ -87,7 +87,7 @@ Or grab individual skills:
 ```bash
 npx skills add sieener/agent-skills --skill addy-code-review-and-quality         # five-axis review before merge
 npx skills add sieener/agent-skills --skill addy-interview-me                    # requirements interrogation, one question at a time
-npx skills add sieener/agent-skills --skill tdd-workflow                    # red-green-refactor, enforced
+npx skills add sieener/agent-skills --skill addy-tdd-workflow                    # red-green-refactor, enforced
 ```
 
 Prefer a native integration? Pick your tool below.
@@ -246,13 +246,13 @@ Already installed? How you roll the pack out depends on your codebase. The **[Ad
 
 ## All 26 Skills
 
-The commands above are entry points. The pack includes 26 skills total — 25 lifecycle skills plus the `using-agent-skills` meta-skill. Each skill is a structured workflow with steps, verification gates, and anti-rationalization tables. You can also reference any skill directly.
+The commands above are entry points. The pack includes 26 skills total — 25 lifecycle skills plus the `addy-using-agent-skills` meta-skill. Each skill is a structured workflow with steps, verification gates, and anti-rationalization tables. You can also reference any skill directly.
 
 ### Meta - Discover which skill applies
 
 | Skill | What It Does | Use When |
 |-------|-------------|----------|
-| [using-agent-skills](skills/using-agent-skills/SKILL.md) | Maps incoming work to the right skill workflow and defines shared operating rules | Starting a session or deciding which skill applies |
+| [addy-using-agent-skills](skills/addy-using-agent-skills/SKILL.md) | Maps incoming work to the right skill workflow and defines shared operating rules | Starting a session or deciding which skill applies |
 
 ### Define - Clarify what to build
 
@@ -274,7 +274,7 @@ The commands above are entry points. The pack includes 26 skills total — 25 li
 | Skill | What It Does | Use When |
 |-------|-------------|----------|
 | [addy-incremental-implementation](skills/addy-incremental-implementation/SKILL.md) | Thin vertical slices - implement, test, verify, commit. Feature flags, safe defaults, rollback-friendly changes | Any change touching more than one file |
-| [tdd-workflow](skills/tdd-workflow/SKILL.md) | Red-Green-Refactor, test pyramid (80/15/5), test sizes, DAMP over DRY, Beyonce Rule, browser testing | Implementing logic, fixing bugs, or changing behavior |
+| [addy-tdd-workflow](skills/addy-tdd-workflow/SKILL.md) | Red-Green-Refactor, test pyramid (80/15/5), test sizes, DAMP over DRY, Beyonce Rule, browser testing | Implementing logic, fixing bugs, or changing behavior |
 | [addy-context-engineering](skills/addy-context-engineering/SKILL.md) | Feed agents the right information at the right time - rules files, context packing, MCP integrations | Starting a session, switching tasks, or when output quality drops |
 | [addy-source-driven-development](skills/addy-source-driven-development/SKILL.md) | Ground every framework decision in official documentation - verify, cite sources, flag what's unverified | You want authoritative, source-cited code for any framework or library |
 | [addy-doubt-driven-development](skills/addy-doubt-driven-development/SKILL.md) | Adversarial fresh-context review of every non-trivial decision in-flight - CLAIM → EXTRACT → DOUBT → RECONCILE → STOP, with optional user-authorized cross-model escalation | Stakes are high (production, security, irreversible), working in unfamiliar code, or a confident output is cheaper to verify now than to debug later |

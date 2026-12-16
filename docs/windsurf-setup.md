@@ -8,7 +8,7 @@ Windsurf uses `.windsurfrules` for project-specific agent instructions:
 
 ```bash
 # Create a combined rules file from your most important skills
-cat /path/to/agent-skills/skills/tdd-workflow/SKILL.md > .windsurfrules
+cat /path/to/agent-skills/skills/addy-tdd-workflow/SKILL.md > .windsurfrules
 printf '\n---\n\n' >> .windsurfrules
 cat /path/to/agent-skills/skills/addy-incremental-implementation/SKILL.md >> .windsurfrules
 printf '\n---\n\n' >> .windsurfrules
@@ -30,7 +30,7 @@ Keep `.windsurfrules` focused on 2-3 essential skills to stay within context lim
 # .windsurfrules
 # Essential agent-skills for this project
 
-[Paste tdd-workflow SKILL.md]
+[Paste addy-tdd-workflow SKILL.md]
 
 ---
 

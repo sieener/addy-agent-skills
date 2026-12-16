@@ -20,7 +20,7 @@ docs/         → Setup guides for different tools
 
 **Define:** addy-interview-me, addy-idea-refine, addy-spec-driven-development
 **Plan:** addy-planning-and-task-breakdown
-**Build:** addy-incremental-implementation, tdd-workflow, addy-context-engineering, addy-source-driven-development, addy-doubt-driven-development, addy-frontend-ui-engineering, addy-api-and-interface-design
+**Build:** addy-incremental-implementation, addy-tdd-workflow, addy-context-engineering, addy-source-driven-development, addy-doubt-driven-development, addy-frontend-ui-engineering, addy-api-and-interface-design
 **Verify:** addy-browser-testing-with-devtools, addy-debugging-and-error-recovery
 **Review:** addy-code-review-and-quality, addy-code-simplification, addy-security-and-hardening, addy-performance-optimization, addy-accessibility-engineering
 **Ship:** addy-git-workflow-and-versioning, addy-ci-cd-and-automation, addy-deprecation-and-migration, addy-documentation-and-adrs, addy-observability-and-instrumentation, addy-shipping-and-launch

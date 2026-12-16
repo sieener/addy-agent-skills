@@ -1,5 +1,5 @@
 ---
-name: using-agent-skills
+name: addy-using-agent-skills
 description: Discovers and invokes agent skills. Use when starting a session, or when you need to decide which skill or workflow applies to the piece of work at hand. This is the meta-skill that governs how all other skills are discovered and invoked.
 ---
 
@@ -27,7 +27,7 @@ Task arrives
     │   ├── Need better context? ─────→ addy-context-engineering
     │   ├── Need doc-verified code? ───→ addy-source-driven-development
     │   └── Stakes high / unfamiliar code? ──→ addy-doubt-driven-development
-    ├── Writing/running tests? ────────→ tdd-workflow
+    ├── Writing/running tests? ────────→ addy-tdd-workflow
     │   └── Browser-based? ───────────→ addy-browser-testing-with-devtools
     ├── Something broke? ──────────────→ addy-debugging-and-error-recovery
     ├── Reviewing code? ───────────────→ addy-code-review-and-quality
@@ -135,7 +135,7 @@ These are the subtle errors that look like productivity but create problems:
 
 2. **Skills are workflows, not suggestions.** Follow the steps in order. Don't skip verification steps.
 
-3. **Multiple skills can apply.** A feature implementation might involve `addy-idea-refine` → `addy-spec-driven-development` → `addy-planning-and-task-breakdown` → `addy-incremental-implementation` → `tdd-workflow` → `addy-code-review-and-quality` → `addy-code-simplification` → `addy-shipping-and-launch` in sequence.
+3. **Multiple skills can apply.** A feature implementation might involve `addy-idea-refine` → `addy-spec-driven-development` → `addy-planning-and-task-breakdown` → `addy-incremental-implementation` → `addy-tdd-workflow` → `addy-code-review-and-quality` → `addy-code-simplification` → `addy-shipping-and-launch` in sequence.
 
 4. **When in doubt, start with a spec.** If the task is non-trivial and there's no spec, begin with `addy-spec-driven-development`.
 
@@ -153,7 +153,7 @@ For a complete feature, the typical skill sequence is:
 7.  addy-incremental-implementation  → Build slice by slice
 8.  addy-observability-and-instrumentation → Instrument as you build (runs parallel with 7-9, not after)
 9.  addy-doubt-driven-development    → Cross-examine non-trivial decisions in-flight
-10. tdd-workflow                → Prove each slice works
+10. addy-tdd-workflow                → Prove each slice works
 11. addy-code-review-and-quality     → Review before merge
 12. addy-code-simplification         → Reduce unnecessary complexity while preserving behavior
 13. addy-git-workflow-and-versioning → Clean commit history
@@ -162,7 +162,7 @@ For a complete feature, the typical skill sequence is:
 16. addy-shipping-and-launch         → Deploy safely
 ```
 
-Not every task needs every skill. A bug fix might only need: `addy-debugging-and-error-recovery` → `tdd-workflow` → `addy-code-review-and-quality`.
+Not every task needs every skill. A bug fix might only need: `addy-debugging-and-error-recovery` → `addy-tdd-workflow` → `addy-code-review-and-quality`.
 
 ## Quick Reference
 
@@ -178,7 +178,7 @@ Not every task needs every skill. A bug fix might only need: `addy-debugging-and
 | Build | addy-context-engineering | Right context at the right time |
 | Build | addy-frontend-ui-engineering | Production-quality UI with accessibility |
 | Build | addy-api-and-interface-design | Stable interfaces with clear contracts |
-| Verify | tdd-workflow | Failing test first, then make it pass |
+| Verify | addy-tdd-workflow | Failing test first, then make it pass |
 | Verify | addy-browser-testing-with-devtools | Chrome DevTools MCP for runtime verification |
 | Verify | addy-debugging-and-error-recovery | Reproduce → localize → fix → guard |
 | Review | addy-code-review-and-quality | Five-axis review with quality gates |

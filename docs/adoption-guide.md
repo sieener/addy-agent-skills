@@ -28,7 +28,7 @@ A new project is the best-case scenario: there's no legacy behavior to preserve,
 ### Day 0 | Install and wire up
 
 1. Install the pack (`npx skills add sieener/agent-skills`, or the native integration for your tool, see [getting-started.md](getting-started.md)).
-2. If the host has no native skill router, load `using-agent-skills` (the meta-skill) so the agent can route work to the right skill on its own. On hosts with native routing, install the individual skills and do not preload the meta-skill as always-on context.
+2. If the host has no native skill router, load `addy-using-agent-skills` (the meta-skill) so the agent can route work to the right skill on its own. On hosts with native routing, install the individual skills and do not preload the meta-skill as always-on context.
 3. Add a short project rules file (`CLAUDE.md`, `.cursorrules`, etc.) with your stack, commands, and boundaries, `addy-context-engineering` describes what belongs there.
 
 ### Day 0 | Define before you build
@@ -38,7 +38,7 @@ Run the lifecycle in order for the project's first real feature:
 ```
 /spec   →  SPEC.md            (addy-spec-driven-development)
 /plan   →  tasks/plan.md      (addy-planning-and-task-breakdown)
-/build  →  one slice at a time (addy-incremental-implementation + tdd-workflow)
+/build  →  one slice at a time (addy-incremental-implementation + addy-tdd-workflow)
 /review →  before every merge  (addy-code-review-and-quality)
 /ship   →  when going live     (addy-shipping-and-launch)
 ```
@@ -47,7 +47,7 @@ Run the lifecycle in order for the project's first real feature:
 
 ### From the start, treat these as always-on
 
-- **tdd-workflow**, coverage debt is cheapest to avoid at zero.
+- **addy-tdd-workflow**, coverage debt is cheapest to avoid at zero.
 - **addy-git-workflow-and-versioning**, atomic commits and ~100-line changes are habits, not retrofits.
 - **addy-security-and-hardening**, auth, input validation, and secrets handling are structural; bolting them on later is a migration project.
 - **addy-documentation-and-adrs**, the first architectural decisions are exactly the ones nobody will remember the _why_ of in two years. An ADR now prevents the brownfield archaeology described in Path B.
@@ -65,7 +65,7 @@ Run the lifecycle in order for the project's first real feature:
 ### Greenfield anti-patterns
 
 - **Skipping `/spec` because "it's just a prototype."** Prototypes become products. The spec is the cheapest artifact you'll ever write for this codebase.
-- **Loading all 26 skills into every session.** It wastes context and dilutes the ones that matter. Load by phase; let the host's native router or `using-agent-skills` route, but not both.
+- **Loading all 26 skills into every session.** It wastes context and dilutes the ones that matter. Load by phase; let the host's native router or `addy-using-agent-skills` route, but not both.
 - **Deferring observability until "there's something to observe."** Instrument as you build, retrofitting structured logging is a Path B problem you're choosing to create.
 
 ---
@@ -87,7 +87,7 @@ Goal: the agent understands the codebase before it modifies anything.
 
 Goal: every area the agent will touch gets a safety net first.
 
-- **`tdd-workflow`, applied selectively.** Don't aim for global coverage; aim for coverage _where change is planned_. For untested legacy behavior, write characterization tests, tests that pin down what the code currently does, right or wrong, before any modification. The Beyonce Rule applies: if the agent liked a behavior enough to depend on it, it should have put a test on it.
+- **`addy-tdd-workflow`, applied selectively.** Don't aim for global coverage; aim for coverage _where change is planned_. For untested legacy behavior, write characterization tests, tests that pin down what the code currently does, right or wrong, before any modification. The Beyonce Rule applies: if the agent liked a behavior enough to depend on it, it should have put a test on it.
 - **`addy-code-simplification` on the worst hotspots.** Chesterton's Fence is the operative principle: the skill forces the agent to understand _why_ code exists before removing it. Behavior-preserving simplification plus characterization tests is the lowest-risk way to make legacy code changeable.
 - **`addy-git-workflow-and-versioning` everywhere.** Small atomic commits matter _more_ in brownfield: when a change to old code breaks something subtle, a ~100-line commit is bisectable; a 2,000-line "modernization" commit is not.
 
@@ -121,7 +121,7 @@ Both end in the same steady state: `/spec → /plan → /build → /review → /
 
 |                        | Greenfield                     | Brownfield                               |
 | ---------------------- | ------------------------------ | ---------------------------------------- |
-| First skill loaded     | Native router, or `using-agent-skills` + `/spec` | `addy-context-engineering`                    |
+| First skill loaded     | Native router, or `addy-using-agent-skills` + `/spec` | `addy-context-engineering`                    |
 | First value delivered  | Spec'd, tested first feature   | Zero-risk reviews and safer bug fixes    |
 | TDD posture            | Universal from commit one      | Selective: tests where change is planned |
 | Refactoring rule       | Rare (little to refactor)      | Characterization tests first, always     |

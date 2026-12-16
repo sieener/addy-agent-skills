@@ -1,5 +1,5 @@
 {
-  "skill_name": "tdd-workflow",
+  "skill_name": "addy-tdd-workflow",
   "trigger": {
     "positive": [
       {
@@ -30,7 +30,7 @@
       },
       {
         "prompt": "Which skill should handle this request?",
-        "owner": "using-agent-skills"
+        "owner": "addy-using-agent-skills"
       }
     ]
   },

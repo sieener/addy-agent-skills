@@ -23,7 +23,7 @@ OpenCode uses a **skill-driven execution model** powered by the `skill` tool and
 
 The agent should automatically map user intent to skills:
 
-- Feature / new functionality → `addy-spec-driven-development`, then `addy-incremental-implementation`, `tdd-workflow`
+- Feature / new functionality → `addy-spec-driven-development`, then `addy-incremental-implementation`, `addy-tdd-workflow`
 - Planning / breakdown → `addy-planning-and-task-breakdown`
 - Bug / failure / unexpected behavior → `addy-debugging-and-error-recovery`
 - Code review → `addy-code-review-and-quality`
@@ -40,7 +40,7 @@ Instead, the agent must internally follow this lifecycle:
 
 - DEFINE → `addy-spec-driven-development`
 - PLAN → `addy-planning-and-task-breakdown`
-- BUILD → `addy-incremental-implementation` + `tdd-workflow`
+- BUILD → `addy-incremental-implementation` + `addy-tdd-workflow`
 - VERIFY → `addy-debugging-and-error-recovery`
 - REVIEW → `addy-code-review-and-quality`
 - SHIP → `addy-shipping-and-launch`

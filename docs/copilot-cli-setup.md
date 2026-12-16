@@ -50,7 +50,7 @@ Name the skill you want, or describe the task and let the agent route to it:
 
 > Use the addy-spec-driven-development skill to write a spec for [the feature].
 
-> Use the tdd-workflow skill: write a failing test for this bug first, then fix it.
+> Use the addy-tdd-workflow skill: write a failing test for this bug first, then fix it.
 
 > Use the addy-code-review-and-quality skill to review my staged changes.
 

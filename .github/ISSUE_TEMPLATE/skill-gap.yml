@@ -38,8 +38,8 @@ body:
         - addy-shipping-and-launch
         - addy-source-driven-development
         - addy-spec-driven-development
-        - tdd-workflow
-        - using-agent-skills
+        - addy-tdd-workflow
+        - addy-using-agent-skills
         - other / not sure
     validations:
       required: true

@@ -38,13 +38,13 @@ Copy the relevant `SKILL.md` content into your agent's system prompt, rules file
 
 **Rules file:** Add skill content to your project's rules file (CLAUDE.md, .cursorrules, etc.).
 
-**Conversation:** Reference the skill when giving instructions: "Follow the tdd-workflow process for this change."
+**Conversation:** Reference the skill when giving instructions: "Follow the addy-tdd-workflow process for this change."
 
 ### 4. Use the meta-skill for discovery when needed
 
-If your agent does not route skills natively, start with the `using-agent-skills` skill loaded. It contains a flowchart that maps task types to the appropriate skill.
+If your agent does not route skills natively, start with the `addy-using-agent-skills` skill loaded. It contains a flowchart that maps task types to the appropriate skill.
 
-If your host already discovers and activates skills from their descriptions, do not also paste `using-agent-skills` into an always-on system prompt or rules file. That creates two routers for the same task. Install the individual skills and let the host activate them on demand instead.
+If your host already discovers and activates skills from their descriptions, do not also paste `addy-using-agent-skills` into an always-on system prompt or rules file. That creates two routers for the same task. Install the individual skills and let the host activate them on demand instead.
 
 ### Existing projects need no migration
 
@@ -67,7 +67,7 @@ Rolling out to a real project? The **[Adoption Guide](adoption-guide.md)** cover
 Load three essential skills into your rules file:
 
 1. **addy-spec-driven-development** — For defining what to build
-2. **tdd-workflow** — For proving it works
+2. **addy-tdd-workflow** — For proving it works
 3. **addy-code-review-and-quality** — For verifying quality before merge
 
 These three cover the most critical quality gaps in AI-assisted development.
@@ -78,7 +78,7 @@ For comprehensive coverage, load skills by phase:
 
 ```
 Starting a project:  addy-spec-driven-development → addy-planning-and-task-breakdown
-During development:  addy-incremental-implementation + tdd-workflow
+During development:  addy-incremental-implementation + addy-tdd-workflow
 Before merge:        addy-code-review-and-quality + addy-security-and-hardening
 Before deploy:       addy-shipping-and-launch
 ```
@@ -131,9 +131,9 @@ The `.claude/commands/` directory contains slash commands for Claude Code:
 | `/spec` | addy-spec-driven-development |
 | `/constraints` | addy-constraint-driven-development |
 | `/plan` | addy-planning-and-task-breakdown |
-| `/build` | addy-incremental-implementation + tdd-workflow |
-| `/build auto` | addy-planning-and-task-breakdown → addy-incremental-implementation + tdd-workflow (whole plan, one approval) |
-| `/test` | tdd-workflow |
+| `/build` | addy-incremental-implementation + addy-tdd-workflow |
+| `/build auto` | addy-planning-and-task-breakdown → addy-incremental-implementation + addy-tdd-workflow (whole plan, one approval) |
+| `/test` | addy-tdd-workflow |
 | `/review` | addy-code-review-and-quality |
 | `/code-simplify` | addy-code-simplification |
 | `/ship` | addy-shipping-and-launch |
@@ -152,7 +152,7 @@ The `references/` directory contains supplementary checklists:
 
 | Reference | Use With |
 |-----------|----------|
-| `testing-patterns.md` | tdd-workflow |
+| `testing-patterns.md` | addy-tdd-workflow |
 | `performance-checklist.md` | addy-performance-optimization |
 | `security-checklist.md` | addy-security-and-hardening |
 | `accessibility-checklist.md` | addy-frontend-ui-engineering |
@@ -196,7 +196,7 @@ This doesn't need the `/spec` and `/plan` wrappers — plain requests work in an
 ## Tips
 
 1. **Start with addy-spec-driven-development** for any non-trivial work
-2. **Always load tdd-workflow** when writing code
+2. **Always load addy-tdd-workflow** when writing code
 3. **Don't skip verification steps** — they're the whole point
 4. **Load skills selectively** — more context isn't always better
 5. **Use the agents for review** — different perspectives catch different issues
