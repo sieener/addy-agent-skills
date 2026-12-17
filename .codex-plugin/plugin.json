@@ -1,13 +1,13 @@
 {
-  "name": "addy-agent-skills",
+  "name": "addyosmani-agent-skills",
   "version": "0.6.19-sieener.4",
   "description": "Production-grade engineering skills for AI coding agents covering the full software development lifecycle from spec to ship.",
   "author": {
     "name": "Addy Osmani",
     "url": "https://github.com/addyosmani"
   },
-  "homepage": "https://github.com/sieener/addy-agent-skills",
-  "repository": "https://github.com/sieener/addy-agent-skills",
+  "homepage": "https://github.com/sieener/addyosmani-agent-skills",
+  "repository": "https://github.com/sieener/addyosmani-agent-skills",
   "license": "MIT",
   "skills": "./skills/",
   "interface": {

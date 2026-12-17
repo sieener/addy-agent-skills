@@ -6,20 +6,20 @@ Skills encode the workflows, quality gates, and best practices that senior engin
 
 ## This fork
 
-`sieener/addy-agent-skills` is a fork of [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills). It renames upstream's test-first skill to `addy-tdd-workflow`, so it can sit beside other plugins' skills.
+`sieener/addyosmani-agent-skills` is a fork of [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills). It renames upstream's test-first skill to `addy-tdd-workflow`, so it can sit beside other plugins' skills.
 
 ```bash
-npx skills add sieener/addy-agent-skills                        # install the skills
-npx skills add sieener/addy-agent-skills --list                 # browse first
-npx skills add sieener/addy-agent-skills --skill addy-tdd-workflow   # one skill
-npx skills add sieener/addy-agent-skills@vX.Y.Z                 # pin a release tag
+npx skills add sieener/addyosmani-agent-skills                        # install the skills
+npx skills add sieener/addyosmani-agent-skills --list                 # browse first
+npx skills add sieener/addyosmani-agent-skills --skill addy-tdd-workflow   # one skill
+npx skills add sieener/addyosmani-agent-skills@vX.Y.Z                 # pin a release tag
 ```
 
 Or as a Claude Code plugin:
 
 ```
-/plugin marketplace add sieener/addy-agent-skills
-/plugin install addy-agent-skills@sieener-addy-agent-skills
+/plugin marketplace add sieener/addyosmani-agent-skills
+/plugin install addyosmani-agent-skills@sieener-addyosmani-agent-skills
 ```
 
 | Feature | `npx skills` | Claude Code plugin |
@@ -65,7 +65,7 @@ Codex and Antigravity plugins differ from the Claude Code column: see [docs/code
 | Simplify the code | `/code-simplify` | Clarity over cleverness |
 | Ship to production | `/ship` | Faster is safer |
 
-In Claude Code these install as plugin commands. Where a built-in command has the same name, as `/review` does, use the namespaced form: `/addy-agent-skills:review`.
+In Claude Code these install as plugin commands. Where a built-in command has the same name, as `/review` does, use the namespaced form: `/addyosmani-agent-skills:review`.
 
 Want fewer manual steps once the spec exists? **`/build auto`** generates the plan and implements every task in a single approved pass — you approve the plan once, then it runs autonomously. It removes the human stepping *between* tasks, not the verification: every task is still test-driven and committed individually, and it pauses on failures or risky steps.
 
@@ -78,16 +78,16 @@ Skills also activate automatically based on what you're doing — designing an A
 **Fastest path — any agent, one command.** The open [skills CLI](https://github.com/vercel-labs/skills) installs into 70+ agents (Claude Code, Cursor, Codex, Copilot, Cline, and more):
 
 ```bash
-npx skills add sieener/addy-agent-skills            # install all 26 skills
-npx skills add sieener/addy-agent-skills --list     # browse before installing
+npx skills add sieener/addyosmani-agent-skills            # install all 26 skills
+npx skills add sieener/addyosmani-agent-skills --list     # browse before installing
 ```
 
 Or grab individual skills:
 
 ```bash
-npx skills add sieener/addy-agent-skills --skill addy-code-review-and-quality         # five-axis review before merge
-npx skills add sieener/addy-agent-skills --skill addy-interview-me                    # requirements interrogation, one question at a time
-npx skills add sieener/addy-agent-skills --skill addy-tdd-workflow                    # red-green-refactor, enforced
+npx skills add sieener/addyosmani-agent-skills --skill addy-code-review-and-quality         # five-axis review before merge
+npx skills add sieener/addyosmani-agent-skills --skill addy-interview-me                    # requirements interrogation, one question at a time
+npx skills add sieener/addyosmani-agent-skills --skill addy-tdd-workflow                    # red-green-refactor, enforced
 ```
 
 Prefer a native integration? Pick your tool below.
@@ -98,14 +98,14 @@ Prefer a native integration? Pick your tool below.
 **Marketplace install:**
 
 ```
-/plugin marketplace add sieener/addy-agent-skills
-/plugin install addy-agent-skills@sieener-addy-agent-skills
+/plugin marketplace add sieener/addyosmani-agent-skills
+/plugin install addyosmani-agent-skills@sieener-addyosmani-agent-skills
 ```
 
 > **SSH errors?** The marketplace clones repos via SSH. If you don't have SSH keys set up on GitHub, either [add your SSH key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account) or use the full HTTPS URL to force HTTPS cloning during the marketplace-add step:
 > ```bash
-> /plugin marketplace add https://github.com/sieener/addy-agent-skills.git
-> /plugin install addy-agent-skills@sieener-addy-agent-skills
+> /plugin marketplace add https://github.com/sieener/addyosmani-agent-skills.git
+> /plugin install addyosmani-agent-skills@sieener-addyosmani-agent-skills
 > ```
 >
 > If `/plugin install` still fails with `git@github.com: Permission denied (publickey)` on Windows or macOS, the recommended workaround is to configure Git once to rewrite GitHub SSH URLs to HTTPS for subprocess clones:
@@ -116,7 +116,7 @@ Prefer a native integration? Pick your tool below.
 **Local / development:**
 
 ```bash
-git clone https://github.com/sieener/addy-agent-skills.git
+git clone https://github.com/sieener/addyosmani-agent-skills.git
 claude --plugin-dir /path/to/agent-skills
 ```
 
@@ -137,14 +137,14 @@ Install as a native plugin for skills and subagents. In affected Antigravity CLI
 **Install from the repo:**
 
 ```bash
-agy plugin install https://github.com/sieener/addy-agent-skills.git
+agy plugin install https://github.com/sieener/addyosmani-agent-skills.git
 ```
 
 **Install from a local clone:**
 
 ```bash
-git clone https://github.com/sieener/addy-agent-skills.git
-agy plugin install ./addy-agent-skills
+git clone https://github.com/sieener/addyosmani-agent-skills.git
+agy plugin install ./addyosmani-agent-skills
 ```
 
 </details>
@@ -157,13 +157,13 @@ Install as native skills for auto-discovery, or add to `GEMINI.md` for persisten
 **Install from the repo:**
 
 ```bash
-gemini skills install https://github.com/sieener/addy-agent-skills.git --path skills
+gemini skills install https://github.com/sieener/addyosmani-agent-skills.git --path skills
 ```
 
 **Install from a local clone:**
 
 ```bash
-gemini skills install ./addy-agent-skills/skills/
+gemini skills install ./addyosmani-agent-skills/skills/
 ```
 
 </details>
@@ -204,8 +204,8 @@ Using the standalone `copilot` CLI? Install it as a plugin — see [docs/copilot
 Install as a native Codex plugin (Codex CLI v0.122+):
 
 ```bash
-codex plugin marketplace add sieener/addy-agent-skills
-codex plugin add addy-agent-skills@sieener-addy-agent-skills
+codex plugin marketplace add sieener/addyosmani-agent-skills
+codex plugin add addyosmani-agent-skills@sieener-addyosmani-agent-skills
 ```
 
 The first command registers the marketplace; the second installs the plugin. Codex reads the root `skills/` directory directly through `.codex-plugin/plugin.json`. Once installed, invoke skills in chat using `@` (e.g., `@addy-spec-driven-development`). See [docs/codex-setup.md](docs/codex-setup.md) for local installation and troubleshooting.
@@ -218,9 +218,9 @@ The first command registers the marketplace; the second installs the plugin. Cod
 Install natively with the built-in `cmd skills` command. Command Code clones the repo, discovers every `SKILL.md`, and installs into `.commandcode/skills/`:
 
 ```bash
-cmd skills add sieener/addy-agent-skills            # pick skills to install (project)
-cmd skills add sieener/addy-agent-skills --global   # install for all projects (~/.commandcode/skills/)
-cmd skills add sieener/addy-agent-skills -s addy-spec-driven-development  # install a specific skill
+cmd skills add sieener/addyosmani-agent-skills            # pick skills to install (project)
+cmd skills add sieener/addyosmani-agent-skills --global   # install for all projects (~/.commandcode/skills/)
+cmd skills add sieener/addyosmani-agent-skills -s addy-spec-driven-development  # install a specific skill
 ```
 
 Installed skills show up in the TUI slash menu, e.g. `/addy-spec-driven-development`. See [docs/commandcode-setup.md](docs/commandcode-setup.md).

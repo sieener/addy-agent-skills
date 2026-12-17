@@ -1,11 +1,11 @@
 {
-  "name": "sieener-addy-agent-skills",
+  "name": "sieener-addyosmani-agent-skills",
   "interface": {
     "displayName": "Agent Skills"
   },
   "plugins": [
     {
-      "name": "addy-agent-skills",
+      "name": "addyosmani-agent-skills",
       "version": "0.6.19-sieener.4",
       "description": "Production-grade engineering skills covering every phase of software development: spec, plan, build, verify, review, and ship.",
       "source": {
